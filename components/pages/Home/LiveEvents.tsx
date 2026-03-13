@@ -17,14 +17,12 @@ export default function LiveEvents() {
   const barRef = useRef<HTMLDivElement>(null);
   const [feed, setFeed] = useState<string[]>(FALLBACK_FEED);
 
-  // Fetch real bid activity
   useEffect(() => {
     fetch("/api/home/stats")
       .then(r => r.json())
       .then(d => { if (d.feed?.length) setFeed(d.feed); })
       .catch(() => { });
 
-    // Refresh every 30s so ticker stays current
     const id = setInterval(() => {
       fetch("/api/home/stats")
         .then(r => r.json())
@@ -34,7 +32,6 @@ export default function LiveEvents() {
     return () => clearInterval(id);
   }, []);
 
-  // Run GSAP marquee whenever feed changes
   useEffect(() => {
     if (!barRef.current || feed.length === 0) return;
     const ctx = gsap.context(() => {
@@ -53,7 +50,7 @@ export default function LiveEvents() {
 
   return (
     <div ref={barRef} className="relative w-full h-9 flex items-center overflow-hidden bg-amber-400 z-20">
-      {/* LIVE pill */}
+      {}
       <div className="absolute left-0 z-10 flex items-center gap-1.5 bg-black text-amber-400 px-4 h-full text-[10px] font-black uppercase tracking-[0.2em] shrink-0">
         <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
         Live

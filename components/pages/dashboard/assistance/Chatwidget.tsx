@@ -93,7 +93,6 @@ export function ChatWidget() {
     }
   }, []);
 
-  // Poll active chat every 5s for new admin messages
   useEffect(() => {
     if (view === "chat" && activeConvo) {
       pollRef.current = setInterval(() => loadConvo(activeConvo._id), 5000);
@@ -103,17 +102,14 @@ export function ChatWidget() {
     };
   }, [view, activeConvo?._id, loadConvo]);
 
-  // Scroll when messages arrive
   useEffect(() => {
     scrollToBottom();
   }, [activeConvo?.messages?.length, scrollToBottom]);
 
-  // Load list on open
   useEffect(() => {
     if (isOpen && user?.id) loadConversations();
   }, [isOpen, user?.id, loadConversations]);
 
-  // Poll list for unread badge (background)
   useEffect(() => {
     if (!user?.id) return;
     loadConversations();
@@ -140,7 +136,6 @@ export function ChatWidget() {
     setMessage("");
     setIsSending(true);
 
-    // Optimistic update
     const tempMsg: Message = {
       _id: `temp-${Date.now()}`,
       senderId: user.id,
@@ -196,7 +191,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Floating trigger */}
+      {}
       <button
         onClick={() => setIsOpen((v) => !v)}
         aria-label="Ouvrir l'assistance"
@@ -219,10 +214,10 @@ export function ChatWidget() {
         )}
       </button>
 
-      {/* Panel */}
+      {}
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-50 w-[360px] max-h-[580px] rounded-2xl bg-background border border-border shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-200">
-          {/* Header */}
+          {}
           <div className="bg-primary px-4 py-3.5 flex items-center gap-3 shrink-0">
             {view !== "list" ? (
               <button
@@ -263,7 +258,7 @@ export function ChatWidget() {
             )}
           </div>
 
-          {/* ── LIST ── */}
+          {}
           {view === "list" && (
             <div className="flex-1 overflow-y-auto">
               {conversations.length === 0 ? (
@@ -353,7 +348,7 @@ export function ChatWidget() {
             </div>
           )}
 
-          {/* ── NEW ── */}
+          {}
           {view === "new" && (
             <div className="flex-1 flex flex-col gap-4 p-4 overflow-y-auto">
               <div className="rounded-xl bg-muted/50 p-3 text-xs text-muted-foreground leading-relaxed">
@@ -397,7 +392,7 @@ export function ChatWidget() {
             </div>
           )}
 
-          {/* ── CHAT ── */}
+          {}
           {view === "chat" && (
             <>
               <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-muted/20">
@@ -407,7 +402,7 @@ export function ChatWidget() {
                   </div>
                 ) : (
                   <>
-                    {/* Date separator */}
+                    {}
                     <div className="flex items-center gap-2 py-1">
                       <div className="flex-1 h-px bg-border" />
                       <span className="text-[10px] text-muted-foreground px-2">Conversation</span>
@@ -463,7 +458,7 @@ export function ChatWidget() {
                 )}
               </div>
 
-              {/* Input bar */}
+              {}
               {activeConvo?.status === "open" ? (
                 <div className="border-t bg-background p-3 flex items-center gap-2 shrink-0">
                   <Input

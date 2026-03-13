@@ -1,18 +1,9 @@
-/**
- * lib/notifications.ts
- *
- * Central service for creating notifications.
- * Import this in API routes that need to fire notifications:
- *   - /api/items/[id]/bid         → OUTBID + AUCTION_ENDING
- *   - /api/items/[id]/finalize    → AUCTION_WON + AUCTION_SOLD
- *   - /api/items  (GET, cron)     → SUGGESTION
- */
+
 
 import { connectDB } from "@/lib/db";
 import NotificationModel from "@/models/Notification";
 import Item from "@/models/Item";
 
-// ── Types ─────────────────────────────────────────────────────
 interface ItemSnap {
     _id: string;
     title: string;
@@ -29,21 +20,16 @@ function snap(item: any): ItemSnap {
     };
 }
 
-// ── Dedup guard: never create same type+item twice for same user ──
 async function alreadySent(userId: string, type: string, itemId: string): Promise<boolean> {
     const exists = await NotificationModel.findOne({
         userId,
         type,
         "item._id": itemId,
-        createdAt: { $gt: new Date(Date.now() - 60 * 60 * 1000) }, // within 1h
+        createdAt: { $gt: new Date(Date.now() - 60 * 60 * 1000) },
     }).lean();
     return !!exists;
 }
 
-// ─────────────────────────────────────────────────────────────
-// 1. OUTBID — called inside the bid API route
-//    Notify the previous highest bidder they've been outbid.
-// ─────────────────────────────────────────────────────────────
 export async function notifyOutbid(
     previousHighBidderId: string,
     newBidAmount: number,
@@ -63,18 +49,13 @@ export async function notifyOutbid(
     });
 }
 
-// ─────────────────────────────────────────────────────────────
-// 2. AUCTION_ENDING — called inside the bid API route
-//    Warn all bidders (except the new top bidder) when < 1h left.
-// ─────────────────────────────────────────────────────────────
 export async function notifyAuctionEnding(item: any) {
     await connectDB();
     const itemId = item._id?.toString();
 
     const msLeft = new Date(item.expirationDate).getTime() - Date.now();
-    if (msLeft > 60 * 60 * 1000) return; // more than 1h left — skip
+    if (msLeft > 60 * 60 * 1000) return;
 
-    // Unique bidder IDs (excluding current top bidder)
     const bidHistory: any[] = item.bidHistory ?? [];
     const topBidder = bidHistory.at(-1)?.userId;
     const uniqueBidders = [...new Set(
@@ -99,10 +80,6 @@ export async function notifyAuctionEnding(item: any) {
     );
 }
 
-// ─────────────────────────────────────────────────────────────
-// 3. AUCTION_WON — called inside the finalize API route
-//    Tell the winner they won.
-// ─────────────────────────────────────────────────────────────
 export async function notifyAuctionWon(winnerId: string, item: any) {
     await connectDB();
     await NotificationModel.create({
@@ -115,10 +92,6 @@ export async function notifyAuctionWon(winnerId: string, item: any) {
     });
 }
 
-// ─────────────────────────────────────────────────────────────
-// 4. AUCTION_SOLD — called inside the finalize API route
-//    Tell the seller their item sold.
-// ─────────────────────────────────────────────────────────────
 export async function notifyAuctionSold(sellerId: string, item: any) {
     await connectDB();
     await NotificationModel.create({
@@ -131,14 +104,9 @@ export async function notifyAuctionSold(sellerId: string, item: any) {
     });
 }
 
-// ─────────────────────────────────────────────────────────────
-// 5. SUGGESTION — called by a cron/background job
-//    Suggest items in categories the user has bid on before.
-// ─────────────────────────────────────────────────────────────
 export async function createSuggestions(userId: string) {
     await connectDB();
 
-    // Categories the user has previously bid on
     const biddenItems = await Item.find(
         { "bidHistory.userId": userId },
         { category: 1 }
@@ -147,7 +115,6 @@ export async function createSuggestions(userId: string) {
     const categories = [...new Set(biddenItems.map((i: any) => i.category).filter(Boolean))];
     if (categories.length === 0) return;
 
-    // Pick up to 3 active items in those categories the user hasn't bid on
     const suggestions = await Item.find({
         category: { $in: categories },
         status: "active",
@@ -174,9 +141,6 @@ export async function createSuggestions(userId: string) {
     );
 }
 
-// ─────────────────────────────────────────────────────────────
-// 6. NEW_DIRECT_MESSAGE — called when winner or seller sends a message
-// ─────────────────────────────────────────────────────────────
 export async function notifyNewDirectMessage(
     recipientId: string,
     payload: {
@@ -190,7 +154,6 @@ export async function notifyNewDirectMessage(
 ) {
     await connectDB();
 
-    // Dedup: at most one "NEW_MESSAGE" notification per thread per hour
     const exists = await NotificationModel.findOne({
         userId: recipientId,
         type: "NEW_MESSAGE",

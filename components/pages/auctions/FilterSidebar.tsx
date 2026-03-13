@@ -32,7 +32,6 @@ const CONDITIONS = [
   { value: "good",      label: "Bon état",             description: "Très bon · Bon · Correct" },
 ];
 
-// ── Filter content shared between desktop sidebar and mobile sheet ──
 function FilterContent({
   selectedCategory,
   onCategoryChange,
@@ -53,7 +52,7 @@ function FilterContent({
   return (
     <div className="flex flex-col gap-6 h-full">
 
-      {/* Mobile header */}
+      {}
       {onClose && (
         <div className="flex items-center justify-between pb-2 border-b">
           <h2 className="font-semibold text-base">Filtres</h2>
@@ -63,7 +62,7 @@ function FilterContent({
         </div>
       )}
 
-      {/* Clear all */}
+      {}
       {activeFilters > 0 && (
         <button
           onClick={() => { onCategoryChange("all"); onConditionChange("all"); }}
@@ -74,7 +73,7 @@ function FilterContent({
         </button>
       )}
 
-      {/* ── Categories ───────────────────────────────── */}
+      {}
       <div className="space-y-2">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
           Catégories
@@ -111,7 +110,7 @@ function FilterContent({
         </div>
       </div>
 
-      {/* ── État ─────────────────────────────────────── */}
+      {}
       <div className="space-y-2">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
           État
@@ -131,7 +130,7 @@ function FilterContent({
                     : "hover:bg-muted text-foreground"
                 }`}
               >
-                {/* Custom radio indicator */}
+                {}
                 <div className={`h-4 w-4 rounded-full border-2 shrink-0 flex items-center justify-center transition-colors ${
                   isActive ? "border-primary bg-primary" : "border-muted-foreground/40"
                 }`}>
@@ -158,7 +157,7 @@ function FilterContent({
         </div>
       </div>
 
-      {/* Mobile apply button */}
+      {}
       {onClose && (
         <div className="mt-auto pt-4 border-t">
           <Button className="w-full" onClick={onClose}>
@@ -170,7 +169,6 @@ function FilterContent({
   );
 }
 
-// ── Main sidebar ───────────────────────────────────────────────
 function FilterSidebar({
   selectedCategory,
   onCategoryChange,
@@ -182,11 +180,10 @@ function FilterSidebar({
   const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
   const [conditionCounts, setConditionCounts] = useState<Record<string, number>>({});
 
-  // Fetch live counts once on mount
   useEffect(() => {
     async function loadCounts() {
       try {
-        // Category counts
+
         const cats = ["Montres", "Art & Antiquités", "Véhicules", "Bijoux", "Vins & Spiritueux"];
         const catResults = await Promise.all(
           cats.map(async (cat) => {
@@ -199,7 +196,6 @@ function FilterSidebar({
         catResults.forEach(({ key, count }) => { catCounts[key] = count; });
         setCategoryCounts(catCounts);
 
-        // Condition counts — query each filter key
         const condKeys = ["new", "excellent", "good"];
         const condResults = await Promise.all(
           condKeys.map(async (key) => {
@@ -228,14 +224,14 @@ function FilterSidebar({
 
   return (
     <>
-      {/* Desktop */}
+      {}
       {!isMobile && (
         <div className="w-[240px] sticky top-20">
           <FilterContent {...sharedProps} />
         </div>
       )}
 
-      {/* Mobile floating button + bottom sheet */}
+      {}
       {isMobile && (
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetTrigger asChild>

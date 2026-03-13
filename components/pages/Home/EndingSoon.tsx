@@ -24,7 +24,7 @@ export default function EndingSoon() {
     <section className="w-full py-16 md:py-24 px-4 md:px-8 bg-muted/30">
       <div className="max-w-7xl mx-auto">
 
-        {/* Header */}
+        {}
         <div className="flex items-end justify-between mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -44,7 +44,7 @@ export default function EndingSoon() {
           </Link>
         </div>
 
-        {/* Loading skeletons */}
+        {}
         {isLoading && (
           <div className="flex gap-4 overflow-hidden">
             {Array.from({ length: 5 }).map((_, i) => (

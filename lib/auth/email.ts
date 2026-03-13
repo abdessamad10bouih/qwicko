@@ -1,6 +1,5 @@
 import nodemailer from "nodemailer";
 
-// ── Transporter ───────────────────────────────────────────────
 function createTransporter() {
   const user = process.env.GMAIL_USER;
   const clientId = process.env.GMAIL_CLIENT_ID;
@@ -32,7 +31,6 @@ function createTransporter() {
 const getBaseUrl = () =>
   (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
 
-// ── Internal helper: send one email ──────────────────────────
 async function sendMail(to: string, subject: string, html: string, text: string) {
   console.log(`[email] Sending "${subject}" to: ${to}`);
   console.log(`[email] GMAIL_USER: ${process.env.GMAIL_USER}`);
@@ -61,7 +59,6 @@ async function sendMail(to: string, subject: string, html: string, text: string)
   console.log(`[email] Response: ${JSON.stringify(info.response)}`);
 }
 
-// ── Shared HTML shell (dark theme) ───────────────────────────
 function emailShell(content: string): string {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -92,9 +89,6 @@ function emailShell(content: string): string {
 </html>`;
 }
 
-// ─────────────────────────────────────────────────────────────
-// 1. Verification email
-// ─────────────────────────────────────────────────────────────
 function verificationHtml(url: string): string {
   return emailShell(`
     <tr><td style="padding:40px;">
@@ -139,9 +133,6 @@ export async function sendVerificationEmail(email: string, token: string): Promi
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// 2. Password reset email
-// ─────────────────────────────────────────────────────────────
 function resetHtml(url: string): string {
   return emailShell(`
     <tr><td style="padding:40px;">
@@ -190,9 +181,6 @@ export async function sendPasswordResetEmail(email: string, token: string): Prom
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// 3. New direct message email
-// ─────────────────────────────────────────────────────────────
 function newMessageHtml(
   senderName: string,
   itemTitle: string,

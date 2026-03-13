@@ -39,7 +39,6 @@ function ProductsGrid({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Keep a ref so load() always reads the latest page without being a dep
   const pageRef = useRef(currentPage);
   pageRef.current = currentPage;
 
@@ -63,7 +62,7 @@ function ProductsGrid({
           params.set("condition", conditionFilter);
         }
 
-        console.log("[ProductsGrid] fetching:", params.toString()); // debug
+        console.log("[ProductsGrid] fetching:", params.toString());
 
         const res = await fetch(`/api/items?${params.toString()}`);
         if (!res.ok) throw new Error("Erreur lors du chargement des articles.");
@@ -75,21 +74,19 @@ function ProductsGrid({
       } finally {
         setIsLoading(false);
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+
     },
     [categoryFilter, conditionFilter, itemsPerPage]
   );
 
-  // When filters change → reset to page 1 and reload
   useEffect(() => {
     setCurrentPage(1);
     load(1);
-  }, [categoryFilter, conditionFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [categoryFilter, conditionFilter]);
 
-  // When page changes (pagination click) → reload with new page
   useEffect(() => {
     load(currentPage);
-  }, [currentPage]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentPage]);
 
   const handlePageChange = (page: number) => {
     if (!pagination) return;
@@ -105,7 +102,7 @@ function ProductsGrid({
 
   return (
     <div className="w-full flex flex-col p-2 md:p-5 gap-5">
-      {/* Breadcrumb + count */}
+      {}
       <div className="w-full px-2 flex items-center gap-3">
         <Breadcrumb>
           <BreadcrumbList>
@@ -129,7 +126,7 @@ function ProductsGrid({
         )}
       </div>
 
-      {/* Loading skeletons */}
+      {}
       {isLoading && (
         <div className="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {Array.from({ length: itemsPerPage }).map((_, i) => (
@@ -138,7 +135,7 @@ function ProductsGrid({
         </div>
       )}
 
-      {/* Error */}
+      {}
       {!isLoading && error && (
         <div className="flex flex-col items-center justify-center py-20 gap-3 text-center">
           <p className="text-sm text-muted-foreground">{error}</p>
@@ -148,7 +145,7 @@ function ProductsGrid({
         </div>
       )}
 
-      {/* Empty */}
+      {}
       {!isLoading && !error && items.length === 0 && (
         <div className="flex flex-col items-center justify-center py-20 gap-3 text-center">
           <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center">
@@ -161,7 +158,7 @@ function ProductsGrid({
         </div>
       )}
 
-      {/* Grid */}
+      {}
       {!isLoading && !error && items.length > 0 && (
         <>
           <div className="w-full grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -170,7 +167,7 @@ function ProductsGrid({
             ))}
           </div>
 
-          {/* Pagination */}
+          {}
           {pagination && pagination.totalPages > 1 && (
             <div className="flex justify-center items-center gap-1.5 mt-2 flex-wrap">
               <button

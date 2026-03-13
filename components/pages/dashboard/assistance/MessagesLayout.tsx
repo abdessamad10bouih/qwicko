@@ -28,7 +28,7 @@ export function MessagesLayout() {
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConvo, setActiveConvo] = useState<Conversation | null>(null);
-  const [panel, setPanel] = useState<Panel>("list"); // mobile nav
+  const [panel, setPanel] = useState<Panel>("list");
   const [isLoading, setIsLoading] = useState(true);
 
   const loadConversations = useCallback(async () => {
@@ -37,7 +37,7 @@ export function MessagesLayout() {
       if (!res.ok) return;
       const data = await res.json();
       setConversations(data.conversations ?? []);
-      // Keep active convo in sync
+
       if (activeConvo) {
         const updated = data.conversations?.find((c: Conversation) => c._id === activeConvo._id);
         if (updated) setActiveConvo((prev) => (prev ? { ...prev, ...updated } : updated));
@@ -53,13 +53,12 @@ export function MessagesLayout() {
     return () => clearInterval(t);
   }, [loadConversations]);
 
-  // Redirect if not logged in
   useEffect(() => {
     if (status === "unauthenticated") router.push("/login");
   }, [status, router]);
 
   const handleSelectConvo = async (convo: Conversation) => {
-    // Full fetch to get messages + mark read
+
     try {
       const res = await fetch(`/api/conversations/${convo._id}`);
       if (res.ok) {
@@ -108,8 +107,8 @@ export function MessagesLayout() {
 
   return (
     <div className="flex w-full h-full bg-background rounded-2xl border overflow-hidden shadow-sm">
-      {/* ── DESKTOP: side-by-side ── */}
-      {/* LEFT — list */}
+      {}
+      {}
       <div className="hidden md:flex w-[320px] shrink-0 flex-col border-r">
         <ConversationList
           conversations={conversations}
@@ -123,7 +122,7 @@ export function MessagesLayout() {
         />
       </div>
 
-      {/* RIGHT — thread or new or empty */}
+      {}
       <div className="hidden md:flex flex-1 flex-col min-w-0">
         {panel === "new" ? (
           <NewConversationPanel
@@ -137,7 +136,7 @@ export function MessagesLayout() {
         )}
       </div>
 
-      {/* ── MOBILE: stacked panels ── */}
+      {}
       <div className="flex md:hidden flex-1 flex-col min-w-0">
         {panel === "list" && (
           <ConversationList

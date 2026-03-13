@@ -1,5 +1,5 @@
-// lib/adminGuard.ts
-// Call at the top of every admin API route.
+
+
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { NextResponse } from "next/server";

@@ -29,7 +29,7 @@ interface UseNotificationsReturn {
     refresh: () => Promise<void>;
 }
 
-const POLL_INTERVAL = 30_000; // poll every 30s
+const POLL_INTERVAL = 30_000;
 
 export function useNotifications(): UseNotificationsReturn {
     const { data: session } = useSession();
@@ -45,16 +45,14 @@ export function useNotifications(): UseNotificationsReturn {
             const data = await res.json();
             setNotifications(data.notifications ?? []);
             setUnreadCount(data.unreadCount ?? 0);
-        } catch { /* silent — polling, no toast needed */ }
+        } catch {  }
     }, [session?.user]);
 
-    // Initial load
     useEffect(() => {
         if (!session?.user) return;
         setIsLoading(true);
         fetchNotifications().finally(() => setIsLoading(false));
 
-        // Poll for new notifications
         intervalRef.current = setInterval(fetchNotifications, POLL_INTERVAL);
         return () => {
             if (intervalRef.current) clearInterval(intervalRef.current);
@@ -62,7 +60,7 @@ export function useNotifications(): UseNotificationsReturn {
     }, [session?.user, fetchNotifications]);
 
     const markRead = useCallback(async (id: string) => {
-        // Optimistic update
+
         setNotifications(prev =>
             prev.map(n => n._id === id ? { ...n, read: true } : n)
         );

@@ -13,7 +13,7 @@ interface LiveBidState {
   currentPrice: number;
   bidHistory: BidEntry[];
   status: ProductInterface["status"];
-  expirationDate: string;         // always up-to-date from /live
+  expirationDate: string;
   displayStartTime?: string;
   winnerId: string | null;
   isLoading: boolean;
@@ -55,11 +55,9 @@ export function useLiveBids(
       setStatus(data.status);
       if (data.winnerId) setWinnerId(data.winnerId);
 
-      // Sync expiration date — this is the key fix for the edited-item bug
       if (data.expirationDate) setExpirationDate(data.expirationDate);
       if (data.displayStartTime) setDisplayStartTime(data.displayStartTime);
 
-      // Detect new bids
       if (data.bidHistory.length > prevCountRef.current) {
         setNewBidFlash(true);
         setTimeout(() => setNewBidFlash(false), 2000);
@@ -73,13 +71,12 @@ export function useLiveBids(
         )
       );
     } catch (_) {
-      // silent on network hiccup
+
     } finally {
       if (showLoading) setIsLoading(false);
     }
   }, [itemId]);
 
-  // Poll while active
   useEffect(() => {
     if (status !== "active") return;
     fetch_();
@@ -87,7 +84,6 @@ export function useLiveBids(
     return () => { if (pollRef.current) clearInterval(pollRef.current); };
   }, [fetch_, status]);
 
-  // Stop polling when no longer active
   useEffect(() => {
     if (status !== "active" && pollRef.current) clearInterval(pollRef.current);
   }, [status]);

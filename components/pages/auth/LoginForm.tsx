@@ -24,7 +24,6 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Show a success message if redirected here after email verification
   const justVerified = searchParams.get("verified") === "true";
 
   async function handleSubmit(e: React.FormEvent) {
@@ -36,18 +35,17 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
       const result = await signIn("credentials", {
         email,
         password,
-        redirect: false, 
+        redirect: false,
       });
 
       if (result?.error) {
-        // NextAuth forwards the message thrown in authorize()
+
         setError("Email ou mot de passe incorrect.");
         return;
       }
 
-      // ── Success: redirect to dashboard (or wherever) ───
       router.push("/");
-      router.refresh(); // force server components to re-render with new session
+      router.refresh();
     } catch (err) {
       setError("Une erreur réseau est survenue. Veuillez réessayer.");
     } finally {
@@ -69,14 +67,14 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
           </p>
         </div>
 
-        {/* ── Email verified success banner ─────────────── */}
+        {}
         {justVerified && (
           <div className="rounded-md bg-green-50 px-4 py-3 text-sm text-green-700 border border-green-200">
             ✓ Votre email a été vérifié avec succès. Vous pouvez maintenant vous connecter.
           </div>
         )}
 
-        {/* ── Error banner ──────────────────────────────── */}
+        {}
         {error && (
           <div className="rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive">
             {error}

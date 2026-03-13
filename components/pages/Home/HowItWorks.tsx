@@ -26,7 +26,7 @@ export default function HowItWorks() {
     <section className="w-full py-20 md:py-28 px-4 md:px-8 flex items-center justify-center lg:inline-block text-center lg:text-start">
       <div className="max-w-7xl mx-auto">
 
-        {/* Header */}
+        {}
         <div className="max-w-xl mb-16">
           <p className="text-muted-foreground text-xs font-bold uppercase tracking-[0.2em] mb-3">Simple & transparent</p>
           <h2 className="text-3xl md:text-5xl font-black text-foreground tracking-tight leading-tight">
@@ -38,7 +38,7 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        {/* Steps */}
+        {}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-0 relative">
 
           <div className="hidden md:block absolute top-12 left-[16.5%] right-[16.5%] h-px bg-gradient-to-r from-transparent via-border to-transparent" />

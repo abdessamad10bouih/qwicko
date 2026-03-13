@@ -3,7 +3,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CategoryStat } from "@/types";
 
-
 function CategoryRow({ category, volume, count, max }: CategoryStat & { max: number }) {
   const pct = Math.max(2, (volume / max) * 100);
   return (

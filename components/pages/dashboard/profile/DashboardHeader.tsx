@@ -37,7 +37,6 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
       });
       const data = await res.json();
 
-      // Already verified in DB but session is stale → refresh + hide banner
       if (!res.ok && data.error === "Cet email est déjà vérifié.") {
         await update({ verified: true });
         setForceVerified(true);
@@ -81,7 +80,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
   return (
     <Card className="w-full border-none shadow-lg bg-gradient-to-r from-primary/5 via-background to-accent/10">
       <CardContent className="p-6 md:p-8 space-y-4">
-        {/* ── Main row ────────────────────────────────── */}
+        {}
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
           <Avatar className="h-20 w-20 md:h-24 md:w-24 ring-4 ring-primary/20 shadow-md shrink-0">
             <AvatarBadge
@@ -93,7 +92,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
           </Avatar>
 
           <div className="flex-1 text-center sm:text-left space-y-2">
-            {/* Name + badge */}
+            {}
             <div className="flex flex-col sm:flex-row items-center sm:items-center gap-2">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
                 {user?.profile?.name || user?.username || "John Doe"}
@@ -114,7 +113,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
               )}
             </div>
 
-            {/* Location */}
+            {}
             {(user?.profile?.city || user?.profile?.country?.label) && (
               <div className="flex items-center justify-center sm:justify-start gap-1.5 text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
@@ -124,7 +123,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
               </div>
             )}
 
-            {/* Email + phone */}
+            {}
             <div className="flex items-center flex-col md:flex-row w-fit justify-center md:gap-3 sm:justify-start gap-1.5 text-muted-foreground">
               {user?.email && (
                 <div className="flex items-center gap-2">
@@ -144,7 +143,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
             </div>
           </div>
 
-          {/* Edit profile button */}
+          {}
           <Link href="/dashboard/settings" className="shrink-0 mt-2 sm:mt-0">
             <Button variant="outline" size="sm" className="gap-2">
               <Pencil className="h-4 w-4" />
@@ -153,7 +152,7 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
           </Link>
         </div>
 
-        {/* ── Verification banner (only when not verified) ── */}
+        {}
         {!user?.verified && !forceVerified && (
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 px-4 py-3">
             <div className="space-y-0.5">

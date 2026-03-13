@@ -31,7 +31,7 @@ interface Conversation {
 interface Props {
   conversation: Conversation;
   onUpdate: (c: Conversation) => void;
-  onBack?: () => void;        // mobile: go back to list
+  onBack?: () => void;
 }
 
 function timeLabel(dateStr: string) {
@@ -74,7 +74,6 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
   const scrollToBottom = useCallback(() =>
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), []);
 
-  // Poll for new messages every 5s
   const poll = useCallback(async () => {
     try {
       const res = await fetch(`/api/conversations/${conversation._id}`);
@@ -98,7 +97,6 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
     setMessage("");
     setIsSending(true);
 
-    // Optimistic message
     const tempMsg: Message = {
       _id: `temp-${Date.now()}`,
       senderId: "me",
@@ -130,7 +128,7 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
   return (
     <div className="flex flex-col h-full">
 
-      {/* Thread header */}
+      {}
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-background shrink-0">
         {onBack && (
           <button onClick={onBack} className="text-muted-foreground hover:text-foreground transition-colors shrink-0 mr-1">
@@ -161,9 +159,9 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
         </Badge>
       </div>
 
-      {/* Messages */}
+      {}
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 bg-muted/10">
-        {/* Intro banner */}
+        {}
         <div className="flex items-start gap-2.5 bg-primary/5 border border-primary/10 rounded-xl p-3.5">
           <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -174,7 +172,7 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
 
         {groups.map((group) => (
           <div key={group.label} className="space-y-3">
-            {/* Date separator */}
+            {}
             <div className="flex items-center gap-2">
               <div className="flex-1 h-px bg-border" />
               <span className="text-[10px] text-muted-foreground px-2 shrink-0">{group.label}</span>
@@ -187,7 +185,7 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
 
               return (
                 <div key={msg._id ?? i} className={`flex items-end gap-2.5 ${isOwn ? "justify-end" : "justify-start"}`}>
-                  {/* Admin avatar */}
+                  {}
                   {!isOwn && (
                     <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center shrink-0 mb-1">
                       <Headphones className="h-4 w-4 text-primary-foreground" />
@@ -195,12 +193,12 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
                   )}
 
                   <div className={`max-w-[72%] space-y-1`}>
-                    {/* Sender label — first admin message */}
+                    {}
                     {!isOwn && i === 0 && (
                       <p className="text-[10px] text-muted-foreground ml-1 font-medium">Support Qwicko</p>
                     )}
 
-                    {/* Bubble */}
+                    {}
                     <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed break-words ${
                       isOwn
                         ? `bg-primary text-primary-foreground rounded-br-sm ${isTemp ? "opacity-70" : ""}`
@@ -209,7 +207,7 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
                       {msg.content}
                     </div>
 
-                    {/* Timestamp + read receipt */}
+                    {}
                     <div className={`flex items-center gap-1 ${isOwn ? "justify-end" : "justify-start"}`}>
                       <span className="text-[10px] text-muted-foreground">{timeLabel(msg.createdAt)}</span>
                       {isOwn && !isTemp && (
@@ -229,7 +227,7 @@ export function ConversationThread({ conversation, onUpdate, onBack }: Props) {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input bar */}
+      {}
       {conversation.status === "open" ? (
         <div className="border-t bg-background px-4 py-3 shrink-0">
           <div className="flex items-center gap-2.5">

@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 const CountrySchema = new mongoose.Schema(
   {
-    code: { type: String, required: true },  // e.g. "CH"
-    label: { type: String, required: true }, // e.g. "Suisse"
+    code: { type: String, required: true },
+    label: { type: String, required: true },
   },
   { _id: false }
 );
@@ -13,9 +13,9 @@ const ProfileSchema = new mongoose.Schema(
     address: String,
     postalCode: String,
     city: String,
-    country: CountrySchema, // { code, label }
+    country: CountrySchema,
     phone: String,
-    avatar: String,         // Cloudinary URL
+    avatar: String,
   },
   { _id: false, strict: false }
 );

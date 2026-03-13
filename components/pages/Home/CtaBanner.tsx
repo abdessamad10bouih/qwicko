@@ -13,7 +13,7 @@ export default function CtaBanner() {
       <div className="max-w-7xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden bg-zinc-950 px-8 md:px-16 py-16 md:py-20">
 
-          {/* Background texture */}
+          {}
           <div className="absolute inset-0 opacity-20"
             style={{
               backgroundImage: `radial-gradient(circle at 20% 50%, #f59e0b33 0%, transparent 60%),
@@ -21,7 +21,7 @@ export default function CtaBanner() {
             }}
           />
 
-          {/* Grid pattern */}
+          {}
           <div className="absolute inset-0 opacity-[0.03]"
             style={{
               backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
@@ -32,7 +32,7 @@ export default function CtaBanner() {
 
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-end justify-between gap-10">
 
-            {/* Left text */}
+            {}
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/20 rounded-full px-4 py-1.5 mb-6">
                 <Gavel className="h-3.5 w-3.5 text-amber-400" />
@@ -61,7 +61,7 @@ export default function CtaBanner() {
               </div>
             </div>
 
-            {/* Right stats */}
+            {}
             <div className="flex flex-row md:flex-col gap-6 md:gap-4 shrink-0">
               {stats.map(stat => (
                 <div key={stat.label} className="text-center md:text-right">

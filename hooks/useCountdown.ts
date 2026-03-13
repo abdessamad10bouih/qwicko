@@ -34,12 +34,9 @@ export function useCountdown(
     getSnapshot(expirationDate, startDate)
   );
 
-  // Keep refs so the interval always reads the latest values
   const expirationRef = useRef(expirationDate);
   const startRef      = useRef(startDate);
 
-  // When the date prop changes (e.g. item was edited), sync refs AND force
-  // an immediate re-snapshot so the display updates right away
   useEffect(() => {
     expirationRef.current = expirationDate;
     startRef.current      = startDate;
@@ -55,8 +52,7 @@ export function useCountdown(
 
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-    // intentionally empty deps — interval reads from refs, not stale closures
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   return state;

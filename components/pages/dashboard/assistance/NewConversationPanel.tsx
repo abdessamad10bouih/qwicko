@@ -54,7 +54,7 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
   return (
     <div className="flex flex-col h-full">
 
-      {/* Header */}
+      {}
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-background shrink-0">
         <button onClick={onCancel} className="text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="h-5 w-5" />
@@ -65,10 +65,10 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
         </div>
       </div>
 
-      {/* Form */}
+      {}
       <div className="flex-1 overflow-y-auto p-5 space-y-5">
 
-        {/* Quick subject pills */}
+        {}
         <div className="space-y-2">
           <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
             Sujet
@@ -94,7 +94,7 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
               );
             })}
           </div>
-          {/* Custom subject */}
+          {}
           <Input
             placeholder="Ou tapez un sujet personnalisé..."
             value={subject}
@@ -103,7 +103,7 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
           />
         </div>
 
-        {/* Message */}
+        {}
         <div className="space-y-2">
           <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
             Votre message <span className="text-destructive">*</span>
@@ -117,7 +117,7 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
           {error && <p className="text-xs text-destructive">{error}</p>}
         </div>
 
-        {/* Tips */}
+        {}
         <div className="rounded-xl bg-muted/50 border border-border/60 p-4 space-y-2">
           <p className="text-xs font-semibold text-foreground">💡 Conseils pour une réponse rapide</p>
           <ul className="text-xs text-muted-foreground space-y-1 list-disc list-inside">
@@ -128,7 +128,7 @@ export function NewConversationPanel({ onCreated, onCancel }: Props) {
         </div>
       </div>
 
-      {/* Footer */}
+      {}
       <div className="border-t bg-background p-4 shrink-0">
         <Button
           onClick={handleSubmit}

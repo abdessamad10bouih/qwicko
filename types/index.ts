@@ -46,7 +46,6 @@ export interface ProductInterface {
   updatedAt: string;
 }
 
-
 export interface Message {
   avatar: string;
   fullName: string;
@@ -79,7 +78,6 @@ export interface User {
   };
 }
 
-// types/financials.ts
 export interface FinancialSummary {
   totalVolume:  number;
   totalSales:   number;

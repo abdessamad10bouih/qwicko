@@ -25,7 +25,6 @@ import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 
-// ── Types ──────────────────────────────────────────────────────
 export interface AdminUser {
   _id: string;
   email: string;
@@ -56,15 +55,14 @@ interface Pagination {
 }
 
 interface Props {
-  /** max rows to show — pass undefined for full paginated table */
+
   maxRows?: number;
-  /** show the search bar and filter tabs */
+
   showControls?: boolean;
-  /** compact mode: fewer columns */
+
   compact?: boolean;
 }
 
-// ── Avatar ─────────────────────────────────────────────────────
 function UserAvatar({ user }: { user: AdminUser }) {
   const initials = (user.name ?? user.username ?? user.email).slice(0, 2).toUpperCase();
   return (
@@ -80,7 +78,6 @@ function UserAvatar({ user }: { user: AdminUser }) {
   );
 }
 
-// ── Action menu ────────────────────────────────────────────────
 function ActionMenu({
   user,
   onUpdate,
@@ -182,7 +179,6 @@ function ActionMenu({
   );
 }
 
-// ── Main table ─────────────────────────────────────────────────
 export default function AdminUsersTable({ maxRows, showControls = true, compact = false }: Props) {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [pagination, setPagination] = useState<Pagination>({
@@ -195,11 +191,11 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
   const [filter, setFilter] = useState<"all" | "admin" | "unverified">("all");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  // We get the current admin id from the session — passed as a data attr on the page
+
   const [adminId, setAdminId] = useState("");
 
   useEffect(() => {
-    // Read admin id from a meta tag set in the parent page
+
     const meta = document.querySelector<HTMLMetaElement>('meta[name="admin-id"]');
     if (meta) setAdminId(meta.content);
   }, []);
@@ -233,7 +229,6 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
     fetchUsers(1);
   }, [fetchUsers]);
 
-  // Debounced search
   const searchTimer = useRef<ReturnType<typeof setTimeout>>();
   const handleSearch = (v: string) => {
     setSearch(v);
@@ -270,10 +265,10 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
 
   return (
     <div className="space-y-4">
-      {/* Controls */}
+      {}
       {showControls && (
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-          {/* Search */}
+          {}
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
@@ -284,7 +279,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
             />
           </div>
 
-          {/* Filter tabs */}
+          {}
           <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1">
             {FILTERS.map((f) => (
               <button
@@ -311,12 +306,12 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
         </div>
       )}
 
-      {/* Error */}
+      {}
       {error && (
         <p className="text-sm text-destructive bg-destructive/10 px-4 py-2.5 rounded-xl">{error}</p>
       )}
 
-      {/* Table */}
+      {}
       <div className="rounded-xl border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[700px]">
@@ -401,7 +396,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
               ) : (
                 users.map((user) => (
                   <tr key={user._id} className="group hover:bg-muted/30 transition-colors">
-                    {/* User info */}
+                    {}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} />
@@ -427,7 +422,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </div>
                     </td>
 
-                    {/* Status badges */}
+                    {}
                     {!compact && (
                       <td className="px-4 py-3">
                         <div className="flex flex-col items-center gap-1">
@@ -455,7 +450,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </td>
                     )}
 
-                    {/* Articles listed */}
+                    {}
                     <td className="px-4 py-3 text-right">
                       <p className="text-sm font-semibold text-foreground">{user.stats.listed}</p>
                       <p className="text-[10px] text-muted-foreground">
@@ -463,7 +458,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </p>
                     </td>
 
-                    {/* Seller earnings */}
+                    {}
                     {!compact && (
                       <td className="px-4 py-3 text-right">
                         <p className="text-sm font-semibold text-foreground">
@@ -475,7 +470,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </td>
                     )}
 
-                    {/* Won auctions */}
+                    {}
                     <td className="px-4 py-3 text-right">
                       <p className="text-sm font-semibold text-foreground">{user.stats.won}</p>
                       <p className="text-[10px] text-muted-foreground">
@@ -483,7 +478,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </p>
                     </td>
 
-                    {/* Joined */}
+                    {}
                     {!compact && (
                       <td className="px-4 py-3 text-right">
                         <p className="text-xs text-muted-foreground whitespace-nowrap">
@@ -495,7 +490,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                       </td>
                     )}
 
-                    {/* Actions */}
+                    {}
                     <td className="px-4 py-3 text-center">
                       <ActionMenu
                         user={user}
@@ -511,7 +506,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
           </table>
         </div>
 
-        {/* Pagination */}
+        {}
         {!maxRows && pagination.totalPages > 1 && (
           <div className="flex items-center justify-between border-t border-border px-4 py-3 bg-muted/10">
             <p className="text-xs text-muted-foreground">
@@ -530,7 +525,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
-                // Show pages around current
+
                 const half = 2;
                 const start = Math.max(
                   1,
@@ -565,7 +560,7 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
         )}
       </div>
 
-      {/* Summary line for compact mode */}
+      {}
       {maxRows && pagination.total > maxRows && (
         <p className="text-xs text-muted-foreground text-center">
           {pagination.total - maxRows} utilisateurs supplémentaires —{" "}

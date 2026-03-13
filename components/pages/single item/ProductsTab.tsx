@@ -24,7 +24,7 @@ function formatDate(dateStr: string) {
 }
 
 function ProductsTab({ description, bidHistory }: ProductsTabProps) {
-  // Sort descending by amount — highest bid is "winning"
+
   const bids: Bid[] = [...bidHistory]
     .sort((a, b) => b.amount - a.amount)
     .map((b, i) => ({

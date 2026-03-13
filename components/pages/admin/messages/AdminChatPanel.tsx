@@ -68,7 +68,6 @@ function getInitials(name: string) {
     .slice(0, 2);
 }
 
-// ── Sidebar list ───────────────────────────────────────────────
 interface SidebarProps {
   conversations: Conversation[];
   filtered: Conversation[];
@@ -100,7 +99,7 @@ function AdminSidebar({
 }: SidebarProps) {
   return (
     <div className="flex flex-col h-full">
-      {/* Header */}
+      {}
       <div className="p-4 border-b space-y-3 bg-background shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -122,7 +121,7 @@ function AdminSidebar({
           </div>
         </div>
 
-        {/* Stats */}
+        {}
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-lg bg-muted px-3 py-2 text-center">
             <p className="text-lg font-bold">{openCount}</p>
@@ -134,7 +133,7 @@ function AdminSidebar({
           </div>
         </div>
 
-        {/* Search */}
+        {}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
@@ -153,7 +152,7 @@ function AdminSidebar({
           )}
         </div>
 
-        {/* Filter tabs */}
+        {}
         <div className="flex gap-1 bg-muted rounded-lg p-0.5">
           {(["all", "open", "closed"] as const).map((f) => (
             <button
@@ -171,7 +170,7 @@ function AdminSidebar({
         </div>
       </div>
 
-      {/* List */}
+      {}
       <div className="flex-1 overflow-y-auto">
         {isLoading ? (
           <div className="space-y-2 p-3">
@@ -248,7 +247,6 @@ function AdminSidebar({
   );
 }
 
-// ── Thread panel ───────────────────────────────────────────────
 interface ThreadProps {
   convo: Conversation;
   message: string;
@@ -277,7 +275,7 @@ function AdminThread({
 }: ThreadProps) {
   return (
     <div className="flex flex-col h-full min-w-0">
-      {/* Header */}
+      {}
       <div className="px-4 py-3.5 border-b flex items-center justify-between gap-3 bg-background shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           {onBack && (
@@ -322,7 +320,7 @@ function AdminThread({
         </Button>
       </div>
 
-      {/* Messages */}
+      {}
       <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-muted/10">
         {isLoadingConvo ? (
           <div className="flex justify-center py-10">
@@ -389,7 +387,7 @@ function AdminThread({
         )}
       </div>
 
-      {/* Reply box */}
+      {}
       {convo.status === "open" ? (
         <div className="border-t p-4 bg-background shrink-0">
           <div className="flex items-start gap-3">
@@ -456,7 +454,6 @@ function AdminThread({
   );
 }
 
-// ── Main component ─────────────────────────────────────────────
 export function AdminChatPanel() {
   const { data: session } = useSession();
   const user = session?.user as any;
@@ -469,7 +466,7 @@ export function AdminChatPanel() {
   const [isSending, setIsSending] = useState(false);
   const [isLoadingList, setIsLoadingList] = useState(true);
   const [isLoadingConvo, setIsLoadingConvo] = useState(false);
-  const [panel, setPanel] = useState<Panel>("list"); // mobile nav
+  const [panel, setPanel] = useState<Panel>("list");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pollRef = useRef<NodeJS.Timeout | null>(null);
@@ -503,7 +500,6 @@ export function AdminChatPanel() {
     }
   }, []);
 
-  // Poll active convo every 4s
   useEffect(() => {
     if (activeConvo) {
       pollRef.current = setInterval(() => loadConvo(activeConvo._id, true), 4000);
@@ -513,7 +509,6 @@ export function AdminChatPanel() {
     };
   }, [activeConvo?._id, loadConvo]);
 
-  // Poll list every 10s
   useEffect(() => {
     loadConversations();
     const t = setInterval(loadConversations, 10000);
@@ -542,7 +537,6 @@ export function AdminChatPanel() {
     setMessage("");
     setIsSending(true);
 
-    // Optimistic
     const tempMsg: Message = {
       _id: `temp-${Date.now()}`,
       senderId: "admin",
@@ -645,7 +639,7 @@ export function AdminChatPanel() {
 
   return (
     <div className="flex h-full bg-background rounded-2xl border overflow-hidden shadow-sm">
-      {/* ── DESKTOP: side-by-side ── */}
+      {}
       <div className="hidden md:flex w-[320px] shrink-0 flex-col border-r bg-muted/20">
         <AdminSidebar {...sidebarProps} />
       </div>
@@ -654,7 +648,7 @@ export function AdminChatPanel() {
         {threadProps ? (
           <AdminThread {...threadProps} />
         ) : (
-          /* Desktop empty state */
+
           <div className="flex flex-col items-center justify-center h-full gap-4 text-center p-8">
             <div className="h-20 w-20 rounded-2xl bg-muted flex items-center justify-center">
               <MailOpen className="h-10 w-10 text-muted-foreground/40" />
@@ -675,7 +669,7 @@ export function AdminChatPanel() {
         )}
       </div>
 
-      {/* ── MOBILE: stacked panels ── */}
+      {}
       <div className="flex md:hidden flex-1 flex-col min-w-0">
         {panel === "list" && <AdminSidebar {...sidebarProps} />}
         {panel === "thread" && threadProps && <AdminThread {...threadProps} onBack={goBack} />}

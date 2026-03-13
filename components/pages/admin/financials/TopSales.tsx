@@ -7,7 +7,6 @@ import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 import { TopItem } from "@/types";
 
-
 const RANK_COLOR: Record<number, string> = {
   0: "text-amber-500",
   1: "text-zinc-400",
@@ -34,7 +33,7 @@ export function TopSales({ items }: { items: TopItem[] }) {
                 key={item._id}
                 className="flex items-center gap-4 px-6 py-3.5 hover:bg-muted/30 transition-colors"
               >
-                {/* Rank */}
+                {}
                 <span className={cn(
                   "text-sm font-black w-5 text-center tabular-nums shrink-0",
                   RANK_COLOR[idx] ?? "text-muted-foreground"
@@ -42,7 +41,7 @@ export function TopSales({ items }: { items: TopItem[] }) {
                   {idx + 1}
                 </span>
 
-                {/* Image */}
+                {}
                 <div className="h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-muted border border-border">
                   {item.imageUrl ? (
                     <Image
@@ -55,7 +54,7 @@ export function TopSales({ items }: { items: TopItem[] }) {
                   )}
                 </div>
 
-                {/* Info */}
+                {}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-foreground truncate">{item.title}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -65,7 +64,7 @@ export function TopSales({ items }: { items: TopItem[] }) {
                   </p>
                 </div>
 
-                {/* Price */}
+                {}
                 <p className="text-sm font-black text-foreground tabular-nums shrink-0">
                   CHF {item.price.toLocaleString("fr-CH")}
                 </p>

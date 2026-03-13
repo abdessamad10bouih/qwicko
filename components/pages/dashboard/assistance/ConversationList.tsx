@@ -53,7 +53,7 @@ export function ConversationList({
   return (
     <div className="flex flex-col h-full">
 
-      {/* Header */}
+      {}
       <div className="p-4 border-b space-y-3 shrink-0">
         <div className="flex items-center justify-between">
           <div>
@@ -73,7 +73,7 @@ export function ConversationList({
           </Button>
         </div>
 
-        {/* Search */}
+        {}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
           <Input
@@ -89,7 +89,7 @@ export function ConversationList({
           )}
         </div>
 
-        {/* Filter tabs */}
+        {}
         <div className="flex gap-1 bg-muted rounded-lg p-0.5">
           {(["all", "open", "closed"] as const).map((f) => (
             <button key={f} onClick={() => setFilter(f)}
@@ -104,7 +104,7 @@ export function ConversationList({
         </div>
       </div>
 
-      {/* List */}
+      {}
       <div className="flex-1 overflow-y-auto">
         {isLoading ? (
           <div className="space-y-2 p-3">
@@ -146,7 +146,7 @@ export function ConversationList({
                       ? "bg-primary/8 border-r-2 border-primary"
                       : "hover:bg-muted/50"
                   }`}>
-                  {/* Icon */}
+                  {}
                   <div className={`h-10 w-10 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                     hasUnread ? "bg-primary" : isActive ? "bg-primary/20" : "bg-muted"
                   }`}>

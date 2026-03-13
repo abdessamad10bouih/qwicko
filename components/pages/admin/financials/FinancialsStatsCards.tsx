@@ -10,7 +10,6 @@ import {
   Trophy,
 } from "lucide-react";
 
-
 function StatCard({
   icon: Icon,
   label,

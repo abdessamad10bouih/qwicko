@@ -1,5 +1,5 @@
-// models/AdminMessage.ts
-// Internal messaging: admins can broadcast to all users or DM a specific user.
+
+
 import mongoose from "mongoose";
 
 export type MessageType = "broadcast" | "dm";
@@ -11,7 +11,6 @@ const AdminMessageSchema = new mongoose.Schema(
         fromAdminId: { type: String, required: true },
         fromName: { type: String },
 
-        // DM only
         toUserId: { type: String, default: null },
         toEmail: { type: String, default: null },
         toName: { type: String, default: null },
@@ -19,7 +18,6 @@ const AdminMessageSchema = new mongoose.Schema(
         subject: { type: String, required: true },
         body: { type: String, required: true },
 
-        // Track who has read this (for broadcasts)
         readBy: { type: [String], default: [] },
     },
     { timestamps: true }

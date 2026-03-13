@@ -2,8 +2,6 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Message } from "@/types";
 
-
-
 interface FromUsersProps {
   messageUsers: Message[];
   onSelectUser: (user: Message) => void;
@@ -46,4 +44,3 @@ function FromUsers({messageUsers, onSelectUser, selectedUser}: FromUsersProps) {
 
 export default FromUsers;
 
-// { avatar, fullName, isRead, message, timeAgo }: MessageInterface

@@ -19,7 +19,6 @@ import { useNotifications, type AppNotification } from "@/hooks/useNotifications
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 
-// ── Icon + color per notification type ────────────────────────
 const TYPE_META = {
   AUCTION_WON: { icon: Trophy, color: "text-amber-500", bg: "bg-amber-500/10" },
   OUTBID: { icon: TrendingUp, color: "text-red-500", bg: "bg-red-500/10" },
@@ -29,7 +28,6 @@ const TYPE_META = {
   NEW_MESSAGE: { icon: MessageCircle, color: "text-violet-500", bg: "bg-violet-500/10" },
 } as const;
 
-// ── Single notification row ───────────────────────────────────
 function NotifRow({
   notif,
   onRead,
@@ -53,17 +51,17 @@ function NotifRow({
         ${!notif.read ? "bg-primary/5" : ""}`}
       onClick={() => !notif.read && onRead(notif._id)}
     >
-      {/* Unread dot */}
+      {}
       {!notif.read && (
         <span className="absolute right-3 top-3.5 w-1.5 h-1.5 rounded-full bg-primary" />
       )}
 
-      {/* Icon */}
+      {}
       <div className={`shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${meta.bg}`}>
         <Icon className={`h-4 w-4 ${meta.color}`} />
       </div>
 
-      {/* Text */}
+      {}
       <div className="flex-1 min-w-0 pr-4">
         <p
           className={`text-sm leading-tight ${!notif.read ? "font-semibold text-foreground" : "font-medium text-foreground"}`}
@@ -76,7 +74,7 @@ function NotifRow({
         <p className="text-[10px] text-muted-foreground/60 mt-1">{timeAgo}</p>
       </div>
 
-      {/* Delete button */}
+      {}
       <button
         onClick={(e) => {
           e.preventDefault();
@@ -99,14 +97,12 @@ function NotifRow({
   );
 }
 
-// ── Main bell component ───────────────────────────────────────
 export function NotificationBell() {
   const { notifications, unreadCount, isLoading, markRead, markAllRead, remove } =
     useNotifications();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Close on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -115,14 +111,13 @@ export function NotificationBell() {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  // Mark all read when opening (with a small delay so user sees the badge vanish)
   const handleOpen = () => {
     setOpen((o) => !o);
   };
 
   return (
     <div ref={ref} className="relative">
-      {/* Bell button */}
+      {}
       <button
         onClick={handleOpen}
         className="relative flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted transition-colors"
@@ -136,10 +131,10 @@ export function NotificationBell() {
         )}
       </button>
 
-      {/* Dropdown panel */}
+      {}
       {open && (
         <div className="absolute right-0 top-11 w-[360px] bg-background border border-border rounded-2xl shadow-2xl z-50 overflow-hidden">
-          {/* Header */}
+          {}
           <div className="flex items-center justify-between px-4 py-3 border-b border-border">
             <div className="flex items-center gap-2">
               <h3 className="font-bold text-sm text-foreground">Notifications</h3>
@@ -160,7 +155,7 @@ export function NotificationBell() {
             )}
           </div>
 
-          {/* List */}
+          {}
           <div className="max-h-[420px] overflow-y-auto divide-y divide-border/50">
             {isLoading && notifications.length === 0 ? (
               <div className="flex flex-col gap-3 p-4">
@@ -190,7 +185,7 @@ export function NotificationBell() {
             )}
           </div>
 
-          {/* Footer */}
+          {}
           {notifications.length > 0 && (
             <div className="px-4 py-3 border-t border-border">
               <button

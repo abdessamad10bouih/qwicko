@@ -36,8 +36,6 @@ const AuctionBidCard = ({ item }: Props) => {
   const [bidError, setBidError] = useState<string | null>(null);
   const [bidSuccess, setBidSuccess] = useState(false);
 
-  // Trust the live countdown over the DB status — if there's still time on the
-  // clock the item is effectively active regardless of a stale "expired" status.
   const isActive = !isExpired && (status === "active" || status === "expired");
 
   const isUrgent = percentage < 10 && !isExpired;
@@ -61,7 +59,7 @@ const AuctionBidCard = ({ item }: Props) => {
 
       setBidSuccess(true);
       setBidAmount(String(amount + item.minIncrement));
-      await refetch(); // immediate refresh after own bid
+      await refetch();
       setTimeout(() => setBidSuccess(false), 3000);
     } catch (err: any) {
       setBidError(err.message);
@@ -73,7 +71,7 @@ const AuctionBidCard = ({ item }: Props) => {
   return (
     <Card className="w-full rounded-2xl shadow-lg border-0 bg-card py-0">
       <CardContent className="p-4 md:p-6 space-y-4">
-        {/* Current price — flashes green when a new bid arrives */}
+        {}
         <div className="flex items-start justify-between">
           <div>
             <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
@@ -106,7 +104,7 @@ const AuctionBidCard = ({ item }: Props) => {
           </div>
         </div>
 
-        {/* Countdown bar */}
+        {}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-1.5 text-muted-foreground font-medium">
@@ -127,7 +125,7 @@ const AuctionBidCard = ({ item }: Props) => {
           </div>
         </div>
 
-        {/* Bid input */}
+        {}
         {isActive && (
           <>
             <div className="space-y-1.5">
@@ -177,14 +175,14 @@ const AuctionBidCard = ({ item }: Props) => {
           </>
         )}
 
-        {/* Ended state */}
+        {}
         {!isActive && !iWon && (
           <div className="rounded-xl bg-muted px-4 py-3 text-center text-sm text-muted-foreground font-medium">
             {status === "sold" ? "Article vendu" : "Enchère terminée"}
           </div>
         )}
 
-        {/* Winner banner */}
+        {}
         {iWon && (
           <div className="rounded-xl bg-gradient-to-br from-amber-500/20 to-yellow-500/10 border border-amber-500/30 px-4 py-4 space-y-3">
             <div className="flex items-center gap-2">

@@ -31,7 +31,7 @@ function WonItemCard({ item }: { item: WonItem }) {
   return (
     <Link href={`/auctions/${item.itemId}`} className="group block">
       <Card className="overflow-hidden border-0 shadow-md hover:shadow-xl transition-all duration-300 py-0 gap-0">
-        {/* Image */}
+        {}
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           {item.imageUrl ? (
             <img
@@ -45,19 +45,19 @@ function WonItemCard({ item }: { item: WonItem }) {
             </div>
           )}
 
-          {/* Winner badge */}
+          {}
           <div className="absolute top-2 left-2 flex items-center gap-1 bg-yellow-500 text-yellow-950 text-[10px] font-bold px-2 py-1 rounded-full shadow-md">
             <Trophy className="h-3 w-3" /> Gagné
           </div>
         </div>
 
-        {/* Content */}
+        {}
         <CardContent className="p-4 space-y-3">
           <h3 className="font-semibold text-sm text-foreground leading-tight line-clamp-2 group-hover:text-primary transition-colors">
             {item.title}
           </h3>
 
-          {/* Price */}
+          {}
           <div className="flex items-baseline gap-1">
             <span className="text-xs text-muted-foreground">CHF</span>
             <span className="text-xl font-bold text-primary tabular-nums">
@@ -65,7 +65,7 @@ function WonItemCard({ item }: { item: WonItem }) {
             </span>
           </div>
 
-          {/* Meta */}
+          {}
           <div className="flex items-center justify-between flex-wrap gap-1.5">
             <div className="flex items-center gap-1 text-xs text-muted-foreground">
               <Calendar className="h-3 w-3" />
@@ -114,7 +114,7 @@ export default function WonAuctionsPage() {
 
   return (
     <div className="w-full max-w-[1400px] mx-auto px-4 py-8 space-y-8">
-      {/* Header */}
+      {}
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -128,7 +128,7 @@ export default function WonAuctionsPage() {
           </div>
         </div>
 
-        {/* Stats summary */}
+        {}
         {wonItems.length > 0 && (
           <div className="flex gap-4">
             <div className="text-center">
@@ -148,7 +148,7 @@ export default function WonAuctionsPage() {
         )}
       </div>
 
-      {/* Content */}
+      {}
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-20 gap-3">
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />

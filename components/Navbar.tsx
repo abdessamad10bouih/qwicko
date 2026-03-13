@@ -25,14 +25,14 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
-        {/* Logo */}
+        {}
         <div className="flex items-center shrink-0">
           <Link href="/" className="text-xl font-bold tracking-tight text-foreground">
             <img src="/logo.png" alt="qwicko_logo" width={120} height={120} />
           </Link>
         </div>
 
-        {/* Desktop search */}
+        {}
         <div className="hidden flex-1 md:flex md:max-w-md lg:max-w-xl mx-4">
           <div className="relative w-full">
             <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -44,9 +44,9 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Right actions */}
+        {}
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Notification bell */}
+          {}
           {user && <NotificationBell />}
 
           <ModeToggle />
@@ -68,7 +68,7 @@ const Navbar = () => {
             </>
           )}
 
-          {/* Mobile menu toggle */}
+          {}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
@@ -78,11 +78,11 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* ── Mobile menu ─────────────────────────────────────── */}
+      {}
       {mobileOpen && (
         <div className="border-t border-border bg-background/95 backdrop-blur-xl md:hidden">
           <div className="space-y-4 px-4 py-4">
-            {/* Search */}
+            {}
             <div className="relative">
               <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -92,7 +92,7 @@ const Navbar = () => {
               />
             </div>
 
-            {/* Auth or user actions */}
+            {}
             {user ? (
               <MobileUserMenu user={user} onClose={() => setMobileOpen(false)} />
             ) : (
@@ -118,7 +118,6 @@ const Navbar = () => {
 
 export default Navbar;
 
-// ── Avatar helper ──────────────────────────────────────────────
 function UserAvatar({
   avatarUrl,
   username,
@@ -143,7 +142,6 @@ function UserAvatar({
   );
 }
 
-// ── Desktop dropdown ───────────────────────────────────────────
 const UserDropDown = () => {
   const { data: session } = useSession();
   const user = session?.user as any;
@@ -161,7 +159,7 @@ const UserDropDown = () => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-52" align="end">
-        {/* User identity header */}
+        {}
         <div className="flex items-center gap-3 px-3 py-2.5">
           <UserAvatar avatarUrl={avatarUrl} username={username} size="sm" />
           <div className="min-w-0">
@@ -214,7 +212,6 @@ const UserDropDown = () => {
   );
 };
 
-// ── Mobile user menu ───────────────────────────────────────────
 const MobileUserMenu = ({ user, onClose }: { user: any; onClose: () => void }) => {
   const avatarUrl = user?.profile?.avatar ?? user?.image ?? null;
   const displayName = user?.profile?.name ?? user?.username ?? user?.name ?? "Utilisateur";
@@ -231,7 +228,7 @@ const MobileUserMenu = ({ user, onClose }: { user: any; onClose: () => void }) =
 
   return (
     <div className="space-y-3">
-      {/* Identity row */}
+      {}
       <div className="flex items-center gap-3 px-1 py-1">
         <UserAvatar avatarUrl={avatarUrl} username={username} />
         <div className="min-w-0">

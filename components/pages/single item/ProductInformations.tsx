@@ -10,7 +10,6 @@ import { useLiveBids } from "@/hooks/useLiveBids";
 import { ProductInterface } from "@/types";
 import { ItemOwner } from "@/app/(public)/auctions/[id]/page";
 
-
 function maskBidder(userId: string) {
   if (userId.length <= 2) return userId;
   return `${userId[0]}***${userId[userId.length - 1]}`;
@@ -61,21 +60,20 @@ interface Props {
 }
 
 const ProductInformations = ({ item, owner }: Props) => {
-  // Live bid state shared with AuctionBidCard via the same hook instance
+
   const { bidHistory, status, newBidFlash } = useLiveBids(item._id, {
     currentPrice: item.currentPrice ?? item.startingPrice,
     bidHistory: item.bidHistory ?? [],
     status: item.status,
   });
 
-  // Show 4 most recent bids
   const recentBids = bidHistory.slice(0, 4);
 
   const ownerLocation = [owner?.city, owner?.country?.label].filter(Boolean).join(", ");
 
   return (
     <div className="w-full space-y-4">
-      {/* Status + badges */}
+      {}
       <div className="space-y-3">
         <div className="flex items-center gap-2 flex-wrap">
           <Badge
@@ -97,10 +95,10 @@ const ProductInformations = ({ item, owner }: Props) => {
         <h1 className="text-2xl font-bold text-foreground leading-tight">{item.title}</h1>
       </div>
 
-      {/* Bid card */}
+      {}
       <AuctionBidCard item={item} />
 
-      {/* Owner card */}
+      {}
       <Card className="rounded-2xl shadow-sm border-0 py-0">
         <CardContent className="p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -138,7 +136,7 @@ const ProductInformations = ({ item, owner }: Props) => {
         </CardContent>
       </Card>
 
-      {/* Delivery + location */}
+      {}
       <Card className="rounded-2xl shadow-sm border-0 py-0">
         <CardContent className="p-4 flex items-center">
           <div className="flex-1 flex items-center gap-3">
@@ -181,7 +179,7 @@ const ProductInformations = ({ item, owner }: Props) => {
         </CardContent>
       </Card>
 
-      {/* Live bid feed */}
+      {}
       <Card className="rounded-2xl shadow-sm border-0 py-0">
         <CardContent className="p-4 space-y-3">
           <div className="flex items-center justify-between">

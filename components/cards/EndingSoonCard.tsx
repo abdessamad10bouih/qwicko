@@ -42,7 +42,7 @@ function EndingSoonCard({
       className="group p-0 overflow-hidden border-border/60 bg-card hover:border-border cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5"
     >
       <CardContent className="p-0 flex flex-col">
-        {/* ── Image ─────────────────────────────────────── */}
+        {}
         <div className="relative w-full h-52 overflow-hidden">
           <img
             src={image}
@@ -50,17 +50,17 @@ function EndingSoonCard({
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Dark gradient at bottom */}
+          {}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-          {/* Sold badge */}
+          {}
           {isSold && (
             <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest">
               Vendu
             </div>
           )}
 
-          {/* Countdown — sits INSIDE image, above the gradient, never clipped */}
+          {}
           <div
             className={cn(
               "absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-xl backdrop-blur-md border",
@@ -86,7 +86,7 @@ function EndingSoonCard({
           </div>
         </div>
 
-        {/* ── Text info ─────────────────────────────────── */}
+        {}
         <div className="px-4 pt-4 pb-3 space-y-1.5">
           <h3 className="font-bold text-sm text-foreground line-clamp-1 leading-snug">{title}</h3>
           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
@@ -94,7 +94,7 @@ function EndingSoonCard({
           </p>
         </div>
 
-        {/* ── Divider + price ───────────────────────────── */}
+        {}
         <div className="mx-4 border-t border-border/50" />
         <div className="px-4 py-3 flex items-center justify-between">
           <span className="text-[11px] text-muted-foreground uppercase tracking-widest font-semibold">
@@ -105,7 +105,7 @@ function EndingSoonCard({
           </span>
         </div>
 
-        {/* ── Bid zone ──────────────────────────────────── */}
+        {}
         <div data-bid-zone className="px-3 pb-3" onClick={(e) => e.stopPropagation()}>
           {isUnavailable ? (
             <Button className="w-full h-9 text-xs" variant="secondary" disabled>

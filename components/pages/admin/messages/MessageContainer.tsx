@@ -16,7 +16,6 @@ const MessageContainer = ({ user }: MessageContainerProps) => {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Reset conversation when user changes
   useEffect(() => {
     setMessages([
       {
@@ -57,8 +56,8 @@ const MessageContainer = ({ user }: MessageContainerProps) => {
   return (
     <div className="flex w-full bg-background">
       <div className="w-full h-[87vh] bg-card border border-border rounded-xl flex flex-col shadow-lg">
-        
-        {/* Header */}
+
+        {}
         <div className="w-full p-4 flex items-center gap-4 border-b border-border">
           <img
             src={user.avatar}
@@ -73,7 +72,7 @@ const MessageContainer = ({ user }: MessageContainerProps) => {
           </div>
         </div>
 
-        {/* Messages */}
+        {}
         <main className="flex-1 overflow-y-auto p-4 space-y-4">
           {messages.map((msg) => (
             <ChatMessage
@@ -87,7 +86,7 @@ const MessageContainer = ({ user }: MessageContainerProps) => {
           <div ref={bottomRef} />
         </main>
 
-        {/* Input */}
+        {}
         <div className="p-4 border-t border-border">
           <div className="flex items-center gap-2">
             <input

@@ -12,7 +12,6 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
-// ── Types ──────────────────────────────────────────────────────
 interface Summary {
   totalEarned:  number;
   totalSold:    number;
@@ -43,7 +42,6 @@ interface SoldItem {
   buyer:        BuyerInfo | null;
 }
 
-// ── Helpers ────────────────────────────────────────────────────
 function fmt(n: number) {
   return n.toLocaleString("fr-CH");
 }
@@ -58,7 +56,6 @@ function getInitials(name: string) {
   return name.split(/[\s@]/).map(w => w[0]).join("").toUpperCase().slice(0, 2);
 }
 
-// ── Stat card ──────────────────────────────────────────────────
 function StatCard({
   label, value, sub, icon: Icon, accent,
 }: {
@@ -81,7 +78,6 @@ function StatCard({
   );
 }
 
-// ── Sold item row ──────────────────────────────────────────────
 function SoldItemRow({ item }: { item: SoldItem }) {
   const gain = item.finalPrice - item.startingPrice;
   const gainPct = item.startingPrice > 0
@@ -91,7 +87,7 @@ function SoldItemRow({ item }: { item: SoldItem }) {
   return (
     <div className="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl hover:bg-muted/30 transition-colors">
 
-      {/* Image */}
+      {}
       <Link href={`/auctions/${item._id}`} className="shrink-0">
         <div className="h-20 w-20 rounded-xl overflow-hidden bg-muted">
           {item.imageUrl ? (
@@ -105,7 +101,7 @@ function SoldItemRow({ item }: { item: SoldItem }) {
         </div>
       </Link>
 
-      {/* Item info */}
+      {}
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-start justify-between gap-2 flex-wrap">
           <Link href={`/auctions/${item._id}`}
@@ -150,7 +146,7 @@ function SoldItemRow({ item }: { item: SoldItem }) {
         </div>
       </div>
 
-      {/* Buyer */}
+      {}
       {item.buyer ? (
         <>
           <Separator orientation="vertical" className="hidden sm:block h-auto" />
@@ -229,7 +225,7 @@ export default function SellingsDashboard() {
   return (
     <div className="w-full max-w-[1400px] mx-auto px-4 py-8 space-y-8">
 
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -250,7 +246,7 @@ export default function SellingsDashboard() {
         </Link>
       </div>
 
-      {/* Stats grid */}
+      {}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
@@ -302,7 +298,7 @@ export default function SellingsDashboard() {
         </Card>
       )}
 
-      {/* Sold items list */}
+      {}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-foreground">Articles vendus</h2>

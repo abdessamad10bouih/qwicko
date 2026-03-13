@@ -6,7 +6,6 @@ if (!MONGODB_URI) {
   throw new Error("Please define the MONGODB_URI environment variable");
 }
 
-// Cached connection to avoid re-connecting on every hot reload in dev
 let cached = (global as any)._mongoose;
 
 if (!cached) {

@@ -84,7 +84,6 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Pre-fill form whenever modal opens
   useEffect(() => {
     if (!open) return;
     if (isEditMode && editItem) {
@@ -118,7 +117,6 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
     setSubmitSuccess(false);
   };
 
-  // Image helpers
   const totalImages = form.existingImageUrls.length + form.images.length;
 
   const handleImageAdd = (files: FileList | null) => {
@@ -140,7 +138,6 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
   const removeExistingImage = (idx: number) =>
     setForm((p) => ({ ...p, existingImageUrls: p.existingImageUrls.filter((_, i) => i !== idx) }));
 
-  // Submit
   const handleSubmit = async () => {
     setSubmitError(null);
     if (!form.titre.trim())    { setSubmitError("Le titre est requis.");                       setStep(1); return; }
@@ -150,7 +147,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
 
     setIsSubmitting(true);
     try {
-      // ── Safe JSON helper ──────────────────────────────────
+
       async function safeJson(r: Response) {
         const text = await r.text();
         if (!text) throw new Error(`Réponse vide du serveur (status ${r.status})`);
@@ -214,7 +211,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
 
       <DialogContent className="sm:max-w-[540px] p-0 gap-0 overflow-hidden">
 
-        {/* Step indicator */}
+        {}
         <div className="flex items-center border-b bg-muted/40 px-6 py-4">
           {STEPS.map((s, i) => (
             <div key={s.number} className="flex items-center flex-1">
@@ -253,7 +250,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
 
         <div className="px-6 py-5 space-y-5 min-h-[320px]">
 
-          {/* STEP 1 — Informations */}
+          {}
           {step === 1 && (
             <>
               <div className="space-y-2">
@@ -309,7 +306,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
             </>
           )}
 
-          {/* STEP 2 — Prix */}
+          {}
           {step === 2 && (
             <>
               <div className="space-y-2">
@@ -370,7 +367,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
             </>
           )}
 
-          {/* STEP 3 — Images */}
+          {}
           {step === 3 && (
             <>
               <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden"
@@ -414,7 +411,7 @@ export function AddauctionModal({ editItem, onSuccess, trigger }: Props) {
           )}
         </div>
 
-        {/* Footer */}
+        {}
         <div className="flex items-center justify-between border-t px-6 py-4">
           <Button variant="outline" onClick={() => setStep((s) => s - 1)} disabled={step === 1 || isSubmitting} className="gap-1">
             <ChevronLeft className="h-4 w-4" /> Précédent

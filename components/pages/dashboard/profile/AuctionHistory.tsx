@@ -17,7 +17,6 @@ import {
 import { useCountdown } from "@/hooks/useCountdown";
 import { cn } from "@/lib/utils";
 
-// ── Types ─────────────────────────────────────────────────────
 type BidStatus = "winning" | "outbid" | "won" | "lost" | "expired";
 
 interface AuctionRow {
@@ -33,7 +32,6 @@ interface AuctionRow {
   lastStatusUpdate: string;
 }
 
-// ── Status badge ──────────────────────────────────────────────
 const STATUS_META: Record<BidStatus, { label: string; className: string }> = {
   winning: { label: "En tête",    className: "bg-green-500/15 text-green-600 border border-green-500/30"  },
   outbid:  { label: "Surenchéri", className: "bg-red-500/15 text-red-600 border border-red-500/30"        },
@@ -51,7 +49,6 @@ function StatusBadge({ status }: { status: BidStatus }) {
   );
 }
 
-// ── Countdown cell ────────────────────────────────────────────
 function CountdownCell({ expirationDate, status }: { expirationDate: string; status: BidStatus }) {
   const { formatted } = useCountdown(expirationDate);
   if (status === "won" || status === "lost" || status === "expired") {
@@ -60,7 +57,6 @@ function CountdownCell({ expirationDate, status }: { expirationDate: string; sta
   return <span className="font-mono text-sm font-semibold text-foreground">{formatted}</span>;
 }
 
-// ── Table ─────────────────────────────────────────────────────
 const PER_PAGE = 5;
 
 function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: string }) {
@@ -96,7 +92,7 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
           {paged.map(row => (
             <tr key={row._id} className="group transition-colors hover:bg-muted/50">
 
-              {/* Item */}
+              {}
               <td className="px-4 py-3">
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
@@ -112,7 +108,7 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
                       <p className="text-xs text-muted-foreground mt-0.5">{row.category}</p>
                     )}
                   </div>
-                  {/* External link — visible on row hover */}
+                  {}
                   <Link href={`/auctions/${row._id}`}
                     className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground shrink-0">
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -120,14 +116,14 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
                 </div>
               </td>
 
-              {/* Current price */}
+              {}
               <td className="px-4 py-3 text-right">
                 <span className="text-sm font-semibold text-foreground">
                   CHF {row.currentPrice.toLocaleString("fr-CH")}
                 </span>
               </td>
 
-              {/* My best bid */}
+              {}
               <td className="px-4 py-3 text-right">
                 <span className={cn(
                   "text-sm font-medium",
@@ -139,12 +135,12 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
                 </span>
               </td>
 
-              {/* Status */}
+              {}
               <td className="px-4 py-3 text-center">
                 <StatusBadge status={row.status} />
               </td>
 
-              {/* Countdown / action */}
+              {}
               <td className="px-4 py-3 text-right">
                 <div className="flex items-center justify-end gap-2">
                   <CountdownCell expirationDate={row.expirationDate} status={row.status} />
@@ -165,7 +161,7 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
         </tbody>
       </table>
 
-      {/* Pagination */}
+      {}
       {totalPages > 1 && (
         <div className="flex items-center justify-between border-t border-border px-4 py-3">
           <span className="text-xs text-muted-foreground">
@@ -198,7 +194,6 @@ function AuctionTable({ rows, emptyLabel }: { rows: AuctionRow[]; emptyLabel: st
   );
 }
 
-// ── Main component ─────────────────────────────────────────────
 export default function AuctionHistory() {
   const [rows,      setRows]      = useState<AuctionRow[]>([]);
   const [isLoading, setIsLoading] = useState(true);

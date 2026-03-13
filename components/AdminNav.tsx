@@ -54,7 +54,7 @@ function AdminNav() {
         <img src="/logo.png" className="w-28 object-cover" alt="Qwicko" />
       </Link>
 
-      {/* Desktop links */}
+      {}
       <div className="hidden md:flex items-center gap-1 flex-1">
         {links.map((link) => {
           const isActive = pathname === link.url || pathname.startsWith(link.url + "/");
@@ -75,7 +75,7 @@ function AdminNav() {
         })}
       </div>
 
-      {/* Right actions */}
+      {}
       <div className="flex items-center gap-2 ml-auto">
         <NotificationBell />
         <ModeToggle />
@@ -87,7 +87,7 @@ function AdminNav() {
           </AvatarFallback>
         </Avatar>
 
-        {/* Mobile hamburger */}
+        {}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon-sm" className="md:hidden h-9 w-9">

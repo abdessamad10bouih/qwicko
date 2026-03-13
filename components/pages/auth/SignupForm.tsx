@@ -35,7 +35,6 @@ const COUNTRIES = [
   { value: "OTHER", label: "Autre pays" },
 ];
 
-// ── Standalone "check your email" screen ───────────────────────
 function VerifyEmailPrompt({ email }: { email: string }) {
   const [resendState, setResendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [cooldown, setCooldown] = useState(0);
@@ -46,20 +45,20 @@ function VerifyEmailPrompt({ email }: { email: string }) {
       const res = await fetch("/api/auth/resend-verification", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Pass the email explicitly — no session exists yet after registration
+
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
       if (res.status === 429) {
         setResendState("error");
-        // Extract wait seconds from error message if present
+
         const match = data.error?.match(/\d+/);
         setCooldown(match ? parseInt(match[0]) : 60);
         return;
       }
       if (!res.ok) throw new Error(data.error);
       setResendState("sent");
-      // Reset to idle after 5s so user can resend again after cooldown
+
       let secs = 60;
       setCooldown(secs);
       const tick = setInterval(() => {
@@ -77,7 +76,7 @@ function VerifyEmailPrompt({ email }: { email: string }) {
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-5 text-center px-4">
-      {/* Icon */}
+      {}
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400/10 border border-amber-400/30 text-3xl">
         ✉️
       </div>
@@ -100,7 +99,7 @@ function VerifyEmailPrompt({ email }: { email: string }) {
         <p>3. Vérifiez aussi les spams / courrier indésirable</p>
       </div>
 
-      {/* Resend section */}
+      {}
       <div className="text-sm text-muted-foreground">
         {resendState === "sent" ? (
           <p className="text-green-500 font-medium">
@@ -208,7 +207,6 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     }
   }
 
-  // ── Success screen ─────────────────────────────────────────
   if (success) {
     return <VerifyEmailPrompt email={email} />;
   }
@@ -217,7 +215,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     <div className={cn("w-full", className)} {...props}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
         <FieldGroup>
-          {/* ── Header ──────────────────────────────────── */}
+          {}
           <div className="flex flex-col items-center gap-1 text-center mb-1">
             <h1 className="text-2xl font-bold">Créez votre compte</h1>
             <p className="text-muted-foreground text-sm">
@@ -225,14 +223,14 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </p>
           </div>
 
-          {/* ── Error banner ─────────────────────────────── */}
+          {}
           {error && (
             <div className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
               {error}
             </div>
           )}
 
-          {/* ── Row 1 : Nom + Email ──────────────────────── */}
+          {}
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor="name">Nom complet</FieldLabel>
@@ -260,7 +258,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </Field>
           </div>
 
-          {/* ── Row 2 : Téléphone + Adresse ─────────────── */}
+          {}
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor="phone">Téléphone</FieldLabel>
@@ -288,7 +286,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </Field>
           </div>
 
-          {/* ── Row 3 : Code postal + Ville + Pays ──────── */}
+          {}
           <div className="grid grid-cols-3 gap-3">
             <Field>
               <FieldLabel htmlFor="postalCode">Code postal</FieldLabel>
@@ -331,7 +329,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </Field>
           </div>
 
-          {/* ── Row 4 : Mot de passe + Confirmation ─────── */}
+          {}
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor="password">Mot de passe</FieldLabel>
@@ -358,7 +356,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </Field>
           </div>
 
-          {/* ── Terms & Conditions ───────────────────────── */}
+          {}
           <div className="flex items-start gap-3 pt-1">
             <Checkbox
               id="terms"
@@ -390,7 +388,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </label>
           </div>
 
-          {/* ── Submit ──────────────────────────────────── */}
+          {}
           <Button type="submit" className="w-full" disabled={isLoading || !isAcceptedTerms}>
             {isLoading ? "Création en cours..." : "Créer un compte"}
           </Button>

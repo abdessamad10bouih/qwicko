@@ -30,7 +30,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
   const { formatted, percentage, isExpired } = useCountdown(item.expirationDate);
   const isUrgent = percentage < 10 && !isExpired;
   const isSold   = item.status === "sold";
-  
+
   const image    = item.imageUrls?.[0] ?? "/placeholder.png";
   const bidCount = item.bidHistory?.length ?? 0;
   const hasBids  = bidCount > 0;
@@ -56,11 +56,11 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
   };
 
   return (
-    
+
     <div className={""}>
     <Card className="group w-full py-0 overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card gap-0">
 
-      {/* Image */}
+      {}
       <div className="relative overflow-hidden aspect-[4/3]">
         <img
           src={image}
@@ -68,7 +68,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
 
-        {/* Sold / expired overlay */}
+        {}
         {(isSold || isExpired) && (
           <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
             <span className="bg-black/70 text-white text-sm font-bold px-3 py-1 rounded-full uppercase">
@@ -77,7 +77,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
           </div>
         )}
 
-        {/* Countdown badge */}
+        {}
         <div className="absolute top-3 right-3">
           <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-bold backdrop-blur-md ${
             isExpired ? "bg-black/70 text-white"
@@ -89,7 +89,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
           </div>
         </div>
 
-        {/* Edit + Delete — visible on hover */}
+        {}
         <div className="absolute top-3 left-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
           <AddauctionModal
             editItem={item}
@@ -156,7 +156,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
           </AlertDialog>
         </div>
 
-        {/* Progress bar */}
+        {}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/20">
           <div
             className={`h-full transition-all duration-1000 ${isUrgent ? "bg-red-500" : "bg-yellow-400"}`}
@@ -165,7 +165,7 @@ function ProductCard({ item, onEditSuccess, onDeleteSuccess }: ProductCardProps)
         </div>
       </div>
 
-      {/* Content */}
+      {}
       <CardContent className="p-4 space-y-3">
         <div>
           <h3 className="font-semibold text-base text-foreground leading-tight line-clamp-1">

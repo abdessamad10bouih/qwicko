@@ -14,7 +14,6 @@ import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 
-// ── Types ──────────────────────────────────────────────────────
 interface ProfileData {
   username:    string;
   email:       string;
@@ -29,7 +28,6 @@ interface ProfileData {
   };
 }
 
-// ── Avatar uploader ────────────────────────────────────────────
 function AvatarUploader({
   current, displayName, onUploaded,
 }: {
@@ -47,7 +45,6 @@ function AvatarUploader({
     if (!file.type.startsWith("image/")) { setError("Fichier invalide."); return; }
     if (file.size > 5 * 1024 * 1024)    { setError("Max 5 Mo."); return; }
 
-    // Instant local preview
     const local = URL.createObjectURL(file);
     setPreview(local);
     setError(null);
@@ -67,7 +64,7 @@ function AvatarUploader({
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: any) {
       setError(err.message);
-      setPreview(current); // revert on fail
+      setPreview(current);
     } finally {
       setUploading(false);
     }
@@ -83,7 +80,7 @@ function AvatarUploader({
           </AvatarFallback>
         </Avatar>
 
-        {/* Overlay */}
+        {}
         <button
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
@@ -97,7 +94,7 @@ function AvatarUploader({
           {!uploading && <span className="text-[10px] text-white mt-1 font-semibold">Changer</span>}
         </button>
 
-        {/* Success ring */}
+        {}
         {success && (
           <div className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-green-500
                           flex items-center justify-center shadow-md">
@@ -105,7 +102,7 @@ function AvatarUploader({
           </div>
         )}
 
-        {/* Upload ring animation */}
+        {}
         {uploading && (
           <div className="absolute inset-0 rounded-full border-4 border-primary/30
                           border-t-primary animate-spin pointer-events-none" />
@@ -134,7 +131,6 @@ function AvatarUploader({
   );
 }
 
-// ── Field row ──────────────────────────────────────────────────
 function Field({
   label, id, value, onChange, type = "text", placeholder, disabled, icon: Icon,
 }: {
@@ -166,7 +162,6 @@ function Field({
   );
 }
 
-// ── Password section ───────────────────────────────────────────
 function PasswordSection() {
   const [current,  setCurrent]  = useState("");
   const [next,     setNext]     = useState("");
@@ -245,7 +240,6 @@ function PasswordSection() {
   );
 }
 
-// ── Main page ──────────────────────────────────────────────────
 export default function SettingsPage() {
   const { data: session, update: updateSession } = useSession();
 
@@ -294,7 +288,7 @@ export default function SettingsPage() {
       if (!res.ok) throw new Error(data.error ?? "Erreur.");
       setProfile(data.user);
       setSaved(true);
-      // Refresh session so navbar/header reflects new username
+
       await updateSession();
       setTimeout(() => setSaved(false), 3000);
     } catch (err: any) {
@@ -318,7 +312,7 @@ export default function SettingsPage() {
   return (
     <div className="w-full max-w-3xl mx-auto px-4 py-8 space-y-6">
 
-      {/* Page title */}
+      {}
       <div>
         <h1 className="text-2xl font-bold text-foreground">Paramètres</h1>
         <p className="text-sm text-muted-foreground mt-1">
@@ -326,7 +320,7 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      {/* Avatar + identity */}
+      {}
       <Card className="rounded-2xl border-0 shadow-md py-0">
         <CardHeader className="pb-0 pt-6 px-6">
           <CardTitle className="text-base font-semibold flex items-center gap-2">
@@ -342,7 +336,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Personal info */}
+      {}
       <Card className="rounded-2xl border-0 shadow-md py-0">
         <CardHeader className="pb-0 pt-6 px-6">
           <CardTitle className="text-base font-semibold flex items-center gap-2">
@@ -357,7 +351,7 @@ export default function SettingsPage() {
               onChange={set("name")} icon={User} placeholder="ex: Jean Dupont" />
           </div>
 
-          {/* Email — read only */}
+          {}
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Adresse e-mail
@@ -406,7 +400,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Save button */}
+      {}
       {error && (
         <p className="text-sm text-destructive flex items-center gap-1.5 bg-destructive/10 px-4 py-2.5 rounded-xl">
           <X className="h-4 w-4 shrink-0" /> {error}
@@ -424,7 +418,7 @@ export default function SettingsPage() {
         {saving ? "Enregistrement..." : saved ? "Enregistré !" : "Enregistrer les modifications"}
       </Button>
 
-      {/* Password */}
+      {}
       <Card className="rounded-2xl border-0 shadow-md py-0">
         <CardHeader className="pb-0 pt-6 px-6">
           <CardTitle className="text-base font-semibold flex items-center gap-2">

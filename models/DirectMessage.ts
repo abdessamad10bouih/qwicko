@@ -1,6 +1,5 @@
-// models/DirectMessage.ts
-// Peer-to-peer chat between the auction winner and the seller.
-// Auto-created when an auction is finalized with a winner.
+
+
 import mongoose from "mongoose";
 
 const MessageSchema = new mongoose.Schema(
@@ -14,17 +13,15 @@ const MessageSchema = new mongoose.Schema(
 
 const DirectMessageSchema = new mongoose.Schema(
     {
-        // Participants
+
         winnerId: { type: String, required: true, index: true },
         sellerId: { type: String, required: true, index: true },
 
-        // Denormalized names / emails for display
         winnerName: { type: String, default: "" },
         sellerName: { type: String, default: "" },
         winnerEmail: { type: String, default: "" },
         sellerEmail: { type: String, default: "" },
 
-        // The auction that triggered this chat
         itemId: { type: String, required: true },
         itemTitle: { type: String, default: "" },
         itemImage: { type: String, default: null },
@@ -34,7 +31,6 @@ const DirectMessageSchema = new mongoose.Schema(
         lastMessage: { type: String, default: "" },
         lastMessageAt: { type: Date, default: Date.now },
 
-        // Unread counters per participant
         unreadByWinner: { type: Number, default: 0 },
         unreadBySeller: { type: Number, default: 0 },
 

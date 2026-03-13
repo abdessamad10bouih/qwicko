@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const MessageSchema = new mongoose.Schema(
     {
-        senderId: { type: String, required: true }, // userId or "admin"
+        senderId: { type: String, required: true },
         senderRole: { type: String, enum: ["user", "admin"], required: true },
         content: { type: String, required: true },
         readAt: { type: Date, default: null },
@@ -12,16 +12,16 @@ const MessageSchema = new mongoose.Schema(
 
 const ConversationSchema = new mongoose.Schema(
     {
-        userId: { type: String, required: true },   // the user who opened the chat
-        userEmail: { type: String },                   // denormalized for admin list
-        userName: { type: String },                   // denormalized display name
+        userId: { type: String, required: true },
+        userEmail: { type: String },
+        userName: { type: String },
         subject: { type: String, default: "Assistance" },
         status: { type: String, enum: ["open", "closed"], default: "open" },
         messages: { type: [MessageSchema], default: [] },
-        lastMessage: { type: String, default: "" },      // preview snippet
+        lastMessage: { type: String, default: "" },
         lastMessageAt: { type: Date, default: Date.now },
-        unreadByAdmin: { type: Number, default: 0 },     // unread count for admin
-        unreadByUser: { type: Number, default: 0 },     // unread count for user
+        unreadByAdmin: { type: Number, default: 0 },
+        unreadByUser: { type: Number, default: 0 },
     },
     { timestamps: true }
 );

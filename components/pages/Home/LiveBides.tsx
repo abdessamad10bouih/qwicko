@@ -24,7 +24,7 @@ export default function LiveBides() {
     <section className="w-full py-16 md:py-24 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
 
-        {/* Header */}
+        {}
         <div className="flex items-end justify-between mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -41,7 +41,7 @@ export default function LiveBides() {
           </Link>
         </div>
 
-        {/* Loading */}
+        {}
         {isLoading && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -56,14 +56,14 @@ export default function LiveBides() {
           <p className="text-center text-muted-foreground py-12 text-sm">Aucun article en cours.</p>
         )}
 
-        {/* Desktop grid */}
+        {}
         {!isLoading && items.length > 0 && (
           <>
             <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-4">
               {items.slice(0, 4).map(item => <LiveBidesCard key={item._id} {...item} />)}
             </div>
 
-            {/* Mobile carousel */}
+            {}
             <div className="md:hidden">
               <Carousel opts={{ align: "start" }}>
                 <CarouselContent>
@@ -76,7 +76,7 @@ export default function LiveBides() {
               </Carousel>
             </div>
 
-            {/* Mobile see all */}
+            {}
             <div className="mt-6 flex justify-center md:hidden">
               <Link href="/auctions" className="flex items-center gap-2 text-sm font-semibold text-primary">
                 Voir toutes les enchères <ArrowRight className="h-4 w-4" />

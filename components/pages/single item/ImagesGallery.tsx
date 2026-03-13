@@ -10,12 +10,11 @@ interface ImagesGalleryProps {
 const ImagesGallery = ({ imageUrls, title }: ImagesGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Pad to always show 4 thumbnails
   const thumbs = [...imageUrls, ...Array(Math.max(0, 4 - imageUrls.length)).fill(null)];
 
   return (
     <div className="w-full flex flex-col gap-3">
-      {/* Main image */}
+      {}
       <div className="w-full h-[50vh] md:h-[70vh] border rounded-2xl overflow-hidden bg-muted/30">
         {imageUrls[activeIndex] ? (
           <img
@@ -30,7 +29,7 @@ const ImagesGallery = ({ imageUrls, title }: ImagesGalleryProps) => {
         )}
       </div>
 
-      {/* Thumbnails */}
+      {}
       <div className="w-full grid grid-cols-4 gap-2 md:gap-3">
         {thumbs.slice(0, 4).map((url, i) => (
           <button
