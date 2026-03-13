@@ -37,10 +37,9 @@ async function getItem(id: string): Promise<{
 
   const raw = await Item.findById(id).lean();
   if (!raw) return null;
-  // JSON round-trip: converts ObjectId→string, Date→ISO string, strips toJSON methods
+
   const item = JSON.parse(JSON.stringify(raw)) as any;
 
-  // Owner
   let owner: ItemOwner | null = null;
   if (item.userId) {
     const u = (await User.findById(item.userId)
@@ -58,7 +57,6 @@ async function getItem(id: string): Promise<{
     }
   }
 
-  // Related — same category first, fill with latest if not enough
   let related: any[] = [];
   if (item.category) {
     related = await Item.find({
@@ -83,7 +81,7 @@ async function getItem(id: string): Promise<{
         .limit(4 - related.length)
         .lean();
       const merged = [...related, ...extras];
-      // Deduplicate by _id in case a doc appears in both queries
+
       const seen = new Set<string>();
       const deduped = merged.filter((r: any) => {
         const key = String(r._id);
@@ -114,7 +112,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <div className="w-full flex flex-col items-center p-4 md:p-8 gap-6 bg-background min-h-screen">
-      {/* Breadcrumb */}
+      {}
       <div className="w-full max-w-[86rem]">
         <Breadcrumb>
           <BreadcrumbList>
@@ -133,7 +131,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </Breadcrumb>
       </div>
 
-      {/* Main layout */}
+      {}
       <div className="w-full max-w-[86rem] flex flex-col lg:flex-row gap-6">
         <div className="w-full lg:w-[62%] flex flex-col gap-4">
           <ImagesGallery imageUrls={item.imageUrls} title={item.title} />
@@ -146,7 +144,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </div>
       </div>
 
-      {/* Related products */}
+      {}
       {related.length > 0 && (
         <div className="w-full max-w-[86rem]">
           <RelatedProducts items={related} currentCategory={item.category} />

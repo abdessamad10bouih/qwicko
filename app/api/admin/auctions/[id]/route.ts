@@ -1,10 +1,9 @@
-// app/api/admin/auctions/[id]/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
 
-// PATCH — admin can force-expire or reactivate an item
 export async function PATCH(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
@@ -28,7 +27,6 @@ export async function PATCH(
     return NextResponse.json({ success: true });
 }
 
-// DELETE — permanently remove item
 export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }

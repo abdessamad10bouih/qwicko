@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
       if (!res.ok) throw new Error(data.error);
 
       setState("sent");
-      // 60s cooldown before user can request again
+
       let secs = 60;
       setCooldown(secs);
       const tick = setInterval(() => {
@@ -53,7 +53,6 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  // ── Sent state ─────────────────────────────────────────────
   if (state === "sent") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -95,7 +94,6 @@ export default function ForgotPasswordPage() {
     );
   }
 
-  // ── Form state ─────────────────────────────────────────────
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm space-y-8">
@@ -115,7 +113,7 @@ export default function ForgotPasswordPage() {
         </div>
 
         <div className="space-y-4">
-          {/* Email field */}
+          {}
           <div className="space-y-1.5">
             <label
               htmlFor="email"
@@ -142,7 +140,7 @@ export default function ForgotPasswordPage() {
             </div>
           </div>
 
-          {/* Error */}
+          {}
           {error && (
             <p className="text-sm text-destructive bg-destructive/10 px-3 py-2.5 rounded-lg border border-destructive/20">
               {error}

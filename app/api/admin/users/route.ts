@@ -1,4 +1,4 @@
-// app/api/admin/users/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
@@ -16,9 +16,8 @@ export async function GET(req: NextRequest) {
   const page    = Math.max(1, parseInt(searchParams.get("page")  ?? "1"));
   const limit   = Math.min(50, parseInt(searchParams.get("limit") ?? "20"));
   const skip    = (page - 1) * limit;
-  const filter  = searchParams.get("filter") ?? "all"; // all | admin | unverified
+  const filter  = searchParams.get("filter") ?? "all";
 
-  // Build query
   const query: any = {};
   if (search) {
     query.$or = [
@@ -40,7 +39,6 @@ export async function GET(req: NextRequest) {
     User.countDocuments(query),
   ]);
 
-  // Per-user item stats in one aggregate
   const userIds = users.map((u: any) => u._id.toString());
 
   const itemStats: { _id: string; listed: number; sold: number; active: number; totalEarned: number }[] =
@@ -57,7 +55,6 @@ export async function GET(req: NextRequest) {
       },
     ]);
 
-  // Won auctions per user
   const wonStats: { _id: string; won: number; totalSpent: number }[] =
     await Item.aggregate([
       { $match: { winnerId: { $in: userIds }, status: "sold" } },
@@ -90,7 +87,7 @@ export async function GET(req: NextRequest) {
       city:            u.profile?.city ?? null,
       country:         u.profile?.country?.label ?? null,
       createdAt:       u.createdAt,
-      // Stats
+
       stats: {
         listed:      item?.listed      ?? 0,
         active:      item?.active      ?? 0,

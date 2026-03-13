@@ -7,17 +7,17 @@ import React from "react";
 function error() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
-      {/* Icône de marteau animée */}
+      {}
       <div className="relative mb-8">
         <div className="flex h-28 w-28 items-center justify-center rounded-full bg-primary/10">
           <img src="/logo.png" alt="" />
         </div>
       </div>
 
-      {/* Numéro 404 */}
+      {}
       <h1 className="mb-2 text-8xl font-extrabold tracking-tighter text-primary">404</h1>
 
-      {/* Message sur le thème des enchères */}
+      {}
       <h2 className="mb-3 text-2xl font-semibold text-foreground">Adjugé, Vendu… Emporté !</h2>
       <p className="mb-2 max-w-md text-center text-muted-foreground">
         Ce lot semble avoir été attribué à un autre enchérisseur. La page que vous recherchez n&apos;existe pas ou a été déplacée.
@@ -29,7 +29,7 @@ function error() {
         </code>
       </p>
 
-      {/* Boutons d'action */}
+      {}
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button asChild size="lg">
           <Link href="/">

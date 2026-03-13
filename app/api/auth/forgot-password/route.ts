@@ -1,4 +1,4 @@
-// app/api/auth/forgot-password/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
@@ -17,7 +17,6 @@ export async function POST(req: NextRequest) {
 
     const normalized = email.toLowerCase().trim();
 
-    // Rate limit
     const last = lastSent.get(normalized);
     if (last && Date.now() - last < COOLDOWN_MS) {
         const wait = Math.ceil((COOLDOWN_MS - (Date.now() - last)) / 1000);
@@ -27,12 +26,11 @@ export async function POST(req: NextRequest) {
     await connectDB();
     const user = await User.findOne({ email: normalized });
 
-    // Always return success — never reveal whether email exists
     if (!user) {
         return NextResponse.json({ success: true });
     }
 
-    const { token, expires } = generateVerificationToken(1); // 1 hour
+    const { token, expires } = generateVerificationToken(1);
     user.verificationToken = token;
     user.verificationTokenExpires = expires;
     await user.save();

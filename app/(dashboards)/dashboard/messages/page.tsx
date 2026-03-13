@@ -21,7 +21,6 @@ import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 
-// ── Types ──────────────────────────────────────────────────────
 interface Msg {
   _id: string;
   senderId: string;
@@ -48,7 +47,6 @@ interface Thread {
   status: "open" | "closed";
 }
 
-// ── Helpers ────────────────────────────────────────────────────
 function timeLabel(d: string) {
   const diff = Date.now() - new Date(d).getTime();
   const mins = Math.floor(diff / 60000);
@@ -58,7 +56,6 @@ function timeLabel(d: string) {
   return formatDistanceToNow(new Date(d), { addSuffix: true, locale: fr });
 }
 
-// ── Thread list item ───────────────────────────────────────────
 function ThreadRow({
   thread,
   isActive,
@@ -82,7 +79,7 @@ function ThreadRow({
         isActive ? "bg-primary/8 border-r-2 border-r-primary" : "hover:bg-muted/40"
       )}
     >
-      {/* Item image */}
+      {}
       <div className="h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-muted border border-border mt-0.5">
         {thread.itemImage ? (
           <Image
@@ -152,7 +149,6 @@ function ThreadRow({
   );
 }
 
-// ── Chat thread ────────────────────────────────────────────────
 function ChatThread({
   thread,
   myId,
@@ -200,7 +196,6 @@ function ChatThread({
     setContent("");
     setSending(true);
 
-    // Optimistic
     const temp: Msg = {
       _id: `temp-${Date.now()}`,
       senderId: myId,
@@ -228,7 +223,7 @@ function ChatThread({
 
   return (
     <div className="flex flex-col h-full">
-      {/* Header */}
+      {}
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-background shrink-0">
         {onBack && (
           <button
@@ -238,7 +233,7 @@ function ChatThread({
             <ArrowLeft className="h-5 w-5" />
           </button>
         )}
-        {/* Item image */}
+        {}
         <div className="h-10 w-10 shrink-0 rounded-xl overflow-hidden bg-muted border border-border">
           {thread.itemImage ? (
             <Image
@@ -270,9 +265,9 @@ function ChatThread({
         </span>
       </div>
 
-      {/* Messages */}
+      {}
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2 bg-muted/5">
-        {/* Context banner */}
+        {}
         <div className="flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-xl p-3 mb-4">
           <Package className="h-4 w-4 text-primary shrink-0" />
           <p className="text-xs text-muted-foreground">
@@ -301,7 +296,7 @@ function ChatThread({
               key={msg._id}
               className={cn("flex items-end gap-2", isOwn ? "justify-end" : "justify-start")}
             >
-              {/* Other avatar */}
+              {}
               {!isOwn && (
                 <div className="h-7 w-7 rounded-full bg-muted border border-border flex items-center justify-center shrink-0 mb-1 text-[11px] font-bold text-muted-foreground">
                   {otherName[0]?.toUpperCase()}
@@ -343,7 +338,7 @@ function ChatThread({
         <div ref={bottomRef} />
       </div>
 
-      {/* Input */}
+      {}
       <div className="border-t bg-background px-4 py-3 shrink-0">
         <div className="flex items-center gap-2.5">
           <Input
@@ -374,14 +369,13 @@ function ChatThread({
   );
 }
 
-// ── Main page ──────────────────────────────────────────────────
 export default function MessagesPage() {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
   const [threads, setThreads] = useState<Thread[]>([]);
   const [active, setActive] = useState<Thread | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [panel, setPanel] = useState<"list" | "thread">("list"); // mobile
+  const [panel, setPanel] = useState<"list" | "thread">("list");
 
   const myId = (session?.user as any)?.id ?? "";
 
@@ -417,7 +411,7 @@ export default function MessagesPage() {
   }, [myId]);
 
   useEffect(() => {
-    // Defer loadThreads to avoid synchronous setState in effect
+
     setTimeout(() => {
       loadThreads();
     }, 0);
@@ -425,7 +419,6 @@ export default function MessagesPage() {
     return () => clearInterval(t);
   }, [loadThreads]);
 
-  // Auto-open thread from URL param ?thread=id
   useEffect(() => {
     const threadId = searchParams.get("thread");
     if (threadId && threads.length > 0 && !active) {
@@ -454,7 +447,7 @@ export default function MessagesPage() {
 
   return (
     <div className="flex h-[calc(100vh-4rem)] bg-background rounded-2xl border border-border overflow-hidden shadow-sm">
-      {/* ── Left: thread list ─────────────────────────── */}
+      {}
       <div
         className={cn(
           "flex-col border-r border-border bg-background",
@@ -462,7 +455,7 @@ export default function MessagesPage() {
           panel === "list" ? "flex w-full" : "hidden"
         )}
       >
-        {/* Header */}
+        {}
         <div className="px-4 py-4 border-b border-border shrink-0">
           <div className="flex items-center justify-between">
             <div>
@@ -479,7 +472,7 @@ export default function MessagesPage() {
           </div>
         </div>
 
-        {/* List */}
+        {}
         <div className="flex-1 overflow-y-auto">
           {isLoading ? (
             <div className="space-y-2 p-3">
@@ -514,7 +507,7 @@ export default function MessagesPage() {
         </div>
       </div>
 
-      {/* ── Right: active thread ──────────────────────── */}
+      {}
       <div
         className={cn(
           "flex-1 flex-col min-w-0",

@@ -4,7 +4,6 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { connectDB } from "@/lib/db";
 import Conversation from "@/models/Conversation";
 
-// GET /api/conversations — user gets their own, admin gets all
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
@@ -20,7 +19,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ conversations });
 }
 
-// POST /api/conversations — user opens a new conversation
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return NextResponse.json({ error: "Non autorisé." }, { status: 401 });

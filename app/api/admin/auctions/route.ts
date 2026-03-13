@@ -1,4 +1,4 @@
-// app/api/admin/auctions/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
@@ -16,8 +16,8 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(50, parseInt(searchParams.get("limit") ?? "20"));
     const skip = (page - 1) * limit;
     const search = searchParams.get("search")?.trim() ?? "";
-    const status = searchParams.get("status") ?? "all";   // all | active | sold | expired
-    const sort = searchParams.get("sort") ?? "createdAt"; // createdAt | currentPrice | expirationDate | bids
+    const status = searchParams.get("status") ?? "all";
+    const sort = searchParams.get("sort") ?? "createdAt";
 
     const query: any = {};
     if (status !== "all") query.status = status;
@@ -40,9 +40,6 @@ export async function GET(req: NextRequest) {
         Item.countDocuments(query),
     ]);
 
-    // Enrich with seller info
-    // userId on Item is stored as a plain string (NextAuth session id),
-    // so we match on both _id (ObjectId) and a string comparison.
     const sellerIds = [...new Set(items.map((i: any) => i.userId).filter(Boolean))];
     const mongoose = (await import("mongoose")).default;
     const validObjectIds = sellerIds.filter((id: string) => mongoose.Types.ObjectId.isValid(id));

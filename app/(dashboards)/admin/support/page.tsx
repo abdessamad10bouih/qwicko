@@ -23,7 +23,6 @@ import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 
-// ── Types ──────────────────────────────────────────────────────
 type TicketStatus = "open" | "in_progress" | "resolved" | "closed";
 type TicketPriority = "low" | "normal" | "high" | "urgent";
 
@@ -50,7 +49,6 @@ interface Ticket {
   resolvedAt: string | null;
 }
 
-// ── Meta maps ──────────────────────────────────────────────────
 const STATUS_META: Record<
   TicketStatus,
   { label: string; icon: React.ElementType; className: string }
@@ -95,7 +93,6 @@ function StatusBadge({ status }: { status: TicketStatus }) {
   );
 }
 
-// ── Ticket detail panel ────────────────────────────────────────
 function TicketPanel({
   ticket: initial,
   onClose,
@@ -111,7 +108,6 @@ function TicketPanel({
   const [loading, setLoading] = useState(!initial.messages);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Load full ticket with messages
   useEffect(() => {
     if (initial.messages) {
       return;
@@ -161,7 +157,7 @@ function TicketPanel({
 
   return (
     <div className="flex flex-col h-full border-l border-border bg-background">
-      {/* Panel header */}
+      {}
       <div className="flex items-start justify-between gap-3 p-4 border-b border-border">
         <div className="min-w-0">
           <p className="font-bold text-sm text-foreground truncate">{ticket.subject}</p>
@@ -183,7 +179,7 @@ function TicketPanel({
         </button>
       </div>
 
-      {/* Status actions */}
+      {}
       <div className="flex items-center gap-1.5 px-4 py-2 border-b border-border bg-muted/20 flex-wrap">
         {(Object.keys(STATUS_META) as TicketStatus[]).map((s) => (
           <button
@@ -201,7 +197,7 @@ function TicketPanel({
         ))}
       </div>
 
-      {/* Messages */}
+      {}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {loading ? (
           <div className="flex items-center justify-center py-12 gap-2 text-muted-foreground">
@@ -245,7 +241,7 @@ function TicketPanel({
         <div ref={bottomRef} />
       </div>
 
-      {/* Reply input */}
+      {}
       <div className="p-3 border-t border-border bg-muted/10">
         <div className="flex items-end gap-2">
           <textarea
@@ -275,7 +271,6 @@ function TicketPanel({
   );
 }
 
-// ── Main page ──────────────────────────────────────────────────
 const STATUSES = ["all", "open", "in_progress", "resolved", "closed"] as const;
 const PER_PAGE = 15;
 
@@ -320,7 +315,7 @@ export default function AdminSupportPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)]">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center">
@@ -342,14 +337,14 @@ export default function AdminSupportPage() {
       </div>
 
       <div className="flex flex-1 min-h-0">
-        {/* Left — ticket list */}
+        {}
         <div
           className={cn(
             "flex flex-col border-r border-border bg-background transition-all",
             selected ? "w-[380px] shrink-0" : "flex-1"
           )}
         >
-          {/* Controls */}
+          {}
           <div className="p-3 space-y-2 border-b border-border">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
@@ -379,7 +374,7 @@ export default function AdminSupportPage() {
             </div>
           </div>
 
-          {/* List */}
+          {}
           <div className="flex-1 overflow-y-auto divide-y divide-border/50">
             {isLoading ? (
               Array.from({ length: 6 }).map((_, i) => (
@@ -442,7 +437,7 @@ export default function AdminSupportPage() {
             )}
           </div>
 
-          {/* Pagination */}
+          {}
           {pagination.totalPages > 1 && (
             <div className="flex items-center justify-center gap-1 p-2 border-t border-border">
               <Button
@@ -470,7 +465,7 @@ export default function AdminSupportPage() {
           )}
         </div>
 
-        {/* Right — ticket detail */}
+        {}
         {selected ? (
           <div className="flex-1 min-w-0">
             <TicketPanel

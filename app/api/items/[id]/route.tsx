@@ -6,7 +6,6 @@ import Item from "@/models/Item";
 import User from "@/models/User";
 import mongoose from "mongoose";
 
-// ── GET /api/items/[id] ────────────────────────────────────────
 export async function GET(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -25,7 +24,6 @@ export async function GET(
       return NextResponse.json({ error: "Article introuvable." }, { status: 404 });
     }
 
-    // Fetch owner — only expose safe public fields, never password/tokens
     let owner: Record<string, any> | null = null;
     if ((item as any).userId) {
       const user = await User.findById((item as any).userId)
@@ -39,13 +37,12 @@ export async function GET(
           username:    u.username     ?? null,
           displayName: u.profile?.name ?? u.username ?? "Membre",
           city:        u.profile?.city    ?? null,
-          country:     u.profile?.country ?? null, // { code, label }
+          country:     u.profile?.country ?? null,
           memberSince: u.createdAt ?? null,
         };
       }
     }
 
-    // Fetch related items — same category, exclude current, active only
     let related: any[] = [];
     if ((item as any).category) {
       related = await Item.find({
@@ -57,7 +54,6 @@ export async function GET(
         .limit(4)
         .lean();
 
-      // If not enough in same category, fill with latest active items
       if (related.length < 4) {
         const toObjectId = (v: any) =>
           mongoose.Types.ObjectId.isValid(String(v)) ? new mongoose.Types.ObjectId(String(v)) : null;
@@ -90,7 +86,6 @@ export async function GET(
   }
 }
 
-// ── PATCH /api/items/[id] ──────────────────────────────────────
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -170,7 +165,6 @@ export async function PATCH(
   }
 }
 
-// ── DELETE /api/items/[id] ─────────────────────────────────────
 export async function DELETE(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }

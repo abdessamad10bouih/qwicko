@@ -1,12 +1,10 @@
-// app/api/admin/users/geo/route.ts
-// Returns user counts per country with coordinates for map markers.
-// No external geocoding API needed — uses a static centroid lookup.
+
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 
-// ISO 3166-1 alpha-2 → [longitude, latitude] centroids
 const COUNTRY_CENTROIDS: Record<string, [number, number]> = {
   AF: [67.7100, 33.9391], AL: [20.1683, 41.1533], DZ: [1.6596, 28.0339],
   AD: [1.5218, 42.5063],  AO: [17.8739, -11.2027], AR: [-63.6167, -38.4161],
@@ -63,7 +61,7 @@ const COUNTRY_CENTROIDS: Record<string, [number, number]> = {
   US: [-95.7129, 37.0902],UY: [-55.7658, -32.5228], UZ: [64.5853, 41.3775],
   VE: [-66.5897, 6.4238], VN: [108.2772, 14.0583],  YE: [48.5164, 15.5527],
   ZM: [27.8493, -13.1339],ZW: [29.1549, -19.0154],
-  // Extra common
+
   OTHER: [0, 20],
 };
 

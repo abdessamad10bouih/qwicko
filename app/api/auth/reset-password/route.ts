@@ -1,4 +1,4 @@
-// app/api/auth/reset-password/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     user.password = await bcrypt.hash(password, 10);
     user.verificationToken = undefined;
     user.verificationTokenExpires = undefined;
-    // Mark verified in case they hadn't confirmed email yet
+
     user.verified = true;
     if (user.emails?.length > 0) user.emails[0].verified = true;
 

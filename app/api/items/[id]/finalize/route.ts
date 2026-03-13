@@ -1,4 +1,4 @@
-// app/api/items/[id]/finalize/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
@@ -46,7 +46,6 @@ export async function finalizeItem(itemId: string): Promise<"sold" | "expired" |
 
         const itemSnap = { ...item, currentPrice: finalPrice };
 
-        // Look up winner and seller names/emails for the chat thread
         const [winnerUser, sellerUser] = await Promise.all([
             User.findById(winner.userId).select("email profile.name username").lean() as any,
             User.findById(item.userId).select("email profile.name username").lean() as any,
@@ -57,7 +56,6 @@ export async function finalizeItem(itemId: string): Promise<"sold" | "expired" |
         const winnerEmail = winnerUser?.email ?? "";
         const sellerEmail = sellerUser?.email ?? "";
 
-        // Auto-create the winner↔seller chat thread (idempotent via unique index)
         try {
             await DirectMessage.findOneAndUpdate(
                 { winnerId: winner.userId, sellerId: item.userId, itemId: String(item._id) },
@@ -85,7 +83,6 @@ export async function finalizeItem(itemId: string): Promise<"sold" | "expired" |
             console.error("[finalize] DirectMessage create error (non-fatal):", e);
         }
 
-        // Send inbox message to winner
         try {
             await AdminMessage.create({
                 type: "dm",
@@ -101,7 +98,6 @@ export async function finalizeItem(itemId: string): Promise<"sold" | "expired" |
             console.error("[finalize] AdminMessage create error (non-fatal):", e);
         }
 
-        // Notify winner and seller (non-blocking)
         try {
             await Promise.all([
                 notifyAuctionWon(winner.userId, itemSnap),

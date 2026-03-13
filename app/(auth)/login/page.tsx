@@ -1,6 +1,5 @@
 import { LoginForm } from "@/components/pages/auth/LoginForm";
 
-
 export default function LoginPage() {
   return (
     <div className="grid min-h-svh lg:grid-cols-2">

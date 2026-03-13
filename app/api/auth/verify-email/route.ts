@@ -28,7 +28,6 @@ export async function GET(req: NextRequest) {
 
     user.verified = true;
 
-
     if (user.emails?.length > 0) {
       user.emails[0].verified = true;
     }

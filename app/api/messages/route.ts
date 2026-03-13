@@ -1,4 +1,4 @@
-// app/api/messages/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -12,7 +12,6 @@ export async function GET(req: NextRequest) {
     const userId = (session.user as any).id;
     await connectDB();
 
-    // User sees threads where they are either winner or seller
     const threads = await DirectMessage.find({
         $or: [{ winnerId: userId }, { sellerId: userId }],
     })

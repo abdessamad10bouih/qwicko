@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
 
-// condition filter values → DB values mapping
 const CONDITION_MAP: Record<string, string[]> = {
   new:       ["Neuf", "Comme neuf"],
   excellent: ["Excellent état"],
@@ -25,13 +24,12 @@ export async function GET(req: NextRequest) {
     const category  = searchParams.get("category");
     const userId    = searchParams.get("userId");
     const search    = searchParams.get("search");
-    const condition = searchParams.get("condition"); // "new" | "excellent" | "good"
+    const condition = searchParams.get("condition");
 
     if (status)   filter.status   = status;
     if (category) filter.category = category;
     if (userId)   filter.userId   = userId;
 
-    // Map condition filter key → actual DB values
     if (condition && condition !== "all" && CONDITION_MAP[condition]) {
       filter.condition = { $in: CONDITION_MAP[condition] };
     }

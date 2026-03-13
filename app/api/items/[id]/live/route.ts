@@ -1,4 +1,4 @@
-// app/api/items/[id]/live/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
@@ -25,7 +25,6 @@ export async function GET(
     return NextResponse.json({ error: "Introuvable." }, { status: 404 });
   }
 
-  // Finalize if time is up and not already sold
   if (
     item.status !== "sold" &&
     item.status !== "__finalizing__" &&
@@ -34,7 +33,7 @@ export async function GET(
   ) {
     const result = await finalizeItem(id);
     if (result !== "already_done") {
-      // Re-fetch to get updated status/winnerId
+
       const fresh = await Item.findById(id)
         .select("currentPrice status winnerId")
         .lean() as any;
@@ -46,7 +45,6 @@ export async function GET(
     }
   }
 
-  // Re-activate if admin extended time on an expired (no winner) item
   if (
     item.status === "expired" &&
     !item.winnerId &&

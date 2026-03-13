@@ -1,5 +1,5 @@
-// app/api/won-auctions/route.ts
-// Source of truth: Item.winnerId — no User.wonItems needed
+
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";

@@ -15,7 +15,6 @@ import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useCountdown } from "@/hooks/useCountdown";
 
-// ── Types ──────────────────────────────────────────────────────
 interface AuctionItem {
   _id:           string;
   title:         string;
@@ -32,7 +31,6 @@ interface AuctionItem {
   seller: { id: string; name: string; email: string; avatar: string | null } | null;
 }
 
-// ── Status pill ────────────────────────────────────────────────
 const STATUS_STYLE: Record<string, string> = {
   active:  "bg-green-500/10 text-green-600 border border-green-500/20",
   sold:    "bg-blue-500/10 text-blue-600 border border-blue-500/20",
@@ -51,14 +49,12 @@ function StatusPill({ status }: { status: string }) {
   );
 }
 
-// ── Countdown (only for active) ────────────────────────────────
 function TimeLeft({ expirationDate, status }: { expirationDate: string; status: string }) {
   const { formatted } = useCountdown(expirationDate);
   if (status !== "active") return <span className="text-xs text-muted-foreground">—</span>;
   return <span className="text-xs font-mono font-semibold text-foreground">{formatted}</span>;
 }
 
-// ── Row action menu ────────────────────────────────────────────
 function RowActions({ item, onDelete, onStatusChange }: {
   item:           AuctionItem;
   onDelete:       (id: string) => Promise<void>;
@@ -117,7 +113,6 @@ function RowActions({ item, onDelete, onStatusChange }: {
   );
 }
 
-// ── Main page ──────────────────────────────────────────────────
 const STATUSES = ["all", "active", "sold", "expired"] as const;
 const SORTS    = [
   { value: "createdAt",      label: "Plus récents"  },
@@ -173,7 +168,7 @@ export default function AdminAuctionsPage() {
 
   return (
     <div className="p-6 space-y-6 max-w-[1400px] mx-auto">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
@@ -188,16 +183,16 @@ export default function AdminAuctionsPage() {
         </div>
       </div>
 
-      {/* Controls */}
+      {}
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-        {/* Search */}
+        {}
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <Input value={search} onChange={e => handleSearch(e.target.value)}
             placeholder="Rechercher un article…" className="pl-9 h-9" />
         </div>
 
-        {/* Status filter */}
+        {}
         <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1">
           {STATUSES.map(s => (
             <button key={s} onClick={() => setStatus(s)}
@@ -208,7 +203,7 @@ export default function AdminAuctionsPage() {
           ))}
         </div>
 
-        {/* Sort */}
+        {}
         <select value={sort} onChange={e => setSort(e.target.value)}
           className="h-9 rounded-lg border border-border bg-background px-3 text-sm text-foreground">
           {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
@@ -222,7 +217,7 @@ export default function AdminAuctionsPage() {
 
       {error && <p className="text-sm text-destructive bg-destructive/10 px-4 py-2.5 rounded-xl">{error}</p>}
 
-      {/* Table */}
+      {}
       <div className="rounded-xl border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px]">
@@ -256,7 +251,7 @@ export default function AdminAuctionsPage() {
                 </td></tr>
               ) : items.map(item => (
                 <tr key={item._id} className="group hover:bg-muted/30 transition-colors">
-                  {/* Item */}
+                  {}
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="h-10 w-10 shrink-0 rounded-lg overflow-hidden bg-muted border border-border">
@@ -270,7 +265,7 @@ export default function AdminAuctionsPage() {
                       </div>
                     </div>
                   </td>
-                  {/* Seller */}
+                  {}
                   <td className="px-4 py-3">
                     {item.seller ? (
                       <div>
@@ -279,28 +274,28 @@ export default function AdminAuctionsPage() {
                       </div>
                     ) : <span className="text-xs text-muted-foreground">—</span>}
                   </td>
-                  {/* Price */}
+                  {}
                   <td className="px-4 py-3">
                     <p className="text-sm font-bold text-foreground">CHF {item.currentPrice.toLocaleString("fr-CH")}</p>
                     {item.currentPrice !== item.startingPrice && (
                       <p className="text-[11px] text-muted-foreground">Départ: CHF {item.startingPrice.toLocaleString("fr-CH")}</p>
                     )}
                   </td>
-                  {/* Bids */}
+                  {}
                   <td className="px-4 py-3">
                     <span className="text-sm font-semibold text-foreground">{item.bidCount}</span>
                   </td>
-                  {/* Status */}
+                  {}
                   <td className="px-4 py-3"><StatusPill status={item.status} /></td>
-                  {/* Time left */}
+                  {}
                   <td className="px-4 py-3"><TimeLeft expirationDate={item.expirationDate} status={item.status} /></td>
-                  {/* Created */}
+                  {}
                   <td className="px-4 py-3">
                     <span className="text-xs text-muted-foreground whitespace-nowrap">
                       {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true, locale: fr })}
                     </span>
                   </td>
-                  {/* Actions */}
+                  {}
                   <td className="px-4 py-3 text-center">
                     <RowActions item={item} onDelete={handleDelete} onStatusChange={handleStatusChange} />
                   </td>
@@ -310,7 +305,7 @@ export default function AdminAuctionsPage() {
           </table>
         </div>
 
-        {/* Pagination */}
+        {}
         {pagination.totalPages > 1 && (
           <div className="flex items-center justify-between border-t border-border px-4 py-3 bg-muted/10">
             <p className="text-xs text-muted-foreground">

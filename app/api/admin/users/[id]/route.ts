@@ -1,11 +1,10 @@
-// app/api/admin/users/[id]/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import Item from "@/models/Item";
 
-// PATCH — toggle isAdmin, adminIsValidated, or verified
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -54,7 +53,6 @@ export async function PATCH(
   return NextResponse.json({ success: true, user: updated });
 }
 
-// DELETE — remove user + all their items
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }

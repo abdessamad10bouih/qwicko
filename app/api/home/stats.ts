@@ -1,15 +1,14 @@
-// app/api/home/stats/route.ts
-// Returns: category counts + recent bid activity feed
+
+
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
 
-export const revalidate = 60; // ISR — revalidate every 60s
+export const revalidate = 60;
 
 export async function GET() {
     await connectDB();
 
-    // ── Category counts (active items only) ──────────────────
     const categoryCounts: { _id: string; count: number }[] = await Item.aggregate([
         { $match: { status: "active" } },
         { $group: { _id: "$category", count: { $sum: 1 } } },
@@ -18,7 +17,6 @@ export async function GET() {
 
     const countMap = new Map(categoryCounts.map(c => [c._id, c.count]));
 
-    // ── Recent bid activity (last 40 bids across all active items) ─
     const recentItems = await Item.find(
         { status: "active", "bidHistory.0": { $exists: true } },
         { title: 1, currentPrice: 1, bidHistory: { $slice: -1 }, category: 1, expirationDate: 1 }
@@ -37,7 +35,6 @@ export async function GET() {
         })
         .filter(Boolean);
 
-    // Pad with fallback messages if not enough real data
     const fallbacks = [
         "Nouvelle vente : Collection Banksy",
         "Guerre d'enchères : Carte Michael Jordan rookie",

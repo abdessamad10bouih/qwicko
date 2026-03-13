@@ -32,12 +32,9 @@ export const authOptions: AuthOptions = {
 
   callbacks: {
     async jwt({ token, user, trigger }) {
-      // On first sign-in, grab the id
+
       if (user) token.id = user.id;
 
-      // Always re-fetch from DB — this runs on every session check.
-      // We intentionally ignore the `session` payload from trigger==="update"
-      // so that DB is always the single source of truth.
       if (token.id) {
         await connectDB();
         const u = await User.findById(token.id).select(
@@ -101,8 +98,8 @@ export const authOptions: AuthOptions = {
 
   session: {
     strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60, // 30 days
-    updateAge: 0,                  // re-run JWT callback on EVERY request — always fresh
+    maxAge: 30 * 24 * 60 * 60,
+    updateAge: 0,
   },
 
   secret: process.env.NEXTAUTH_SECRET,

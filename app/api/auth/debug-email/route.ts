@@ -1,12 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendVerificationEmail } from "@/lib/auth/email";
 
-/**
- * GET /api/debug-email?to=your@email.com
- *
- * Sends a test verification email. Only works in development.
- * Remove this file before deploying to production.
- */
 export async function GET(req: NextRequest) {
   if (process.env.NODE_ENV !== "development") {
     return NextResponse.json({ error: "Not available in production" }, { status: 403 });
@@ -22,7 +16,6 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // Log env vars so you can see exactly what's configured
   console.log("[debug-email] SMTP config:", {
     SMTP_HOST: process.env.SMTP_HOST,
     SMTP_PORT: process.env.SMTP_PORT,

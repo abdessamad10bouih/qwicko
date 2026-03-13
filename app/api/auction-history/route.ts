@@ -1,6 +1,5 @@
-// app/api/auction-history/route.ts
-// Returns all items the authenticated user has placed a bid on,
-// enriched with their bid status relative to the current state.
+
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -14,7 +13,6 @@ export async function GET(req: NextRequest) {
     const userId = (session.user as any).id;
     await connectDB();
 
-    // All items where this user placed at least one bid
     const items = await Item.find({ "bidHistory.userId": userId })
         .select("_id title category imageUrls currentPrice startingPrice bidHistory status winnerId expirationDate lastStatusUpdate createdAt")
         .sort({ "bidHistory.placedAt": -1 })
@@ -23,11 +21,10 @@ export async function GET(req: NextRequest) {
     const now = new Date();
 
     const rows = items.map((item: any) => {
-        // User's highest bid on this item
+
         const userBids = (item.bidHistory ?? []).filter((b: any) => b.userId === userId);
         const myBest = Math.max(...userBids.map((b: any) => b.amount ?? 0));
 
-        // Current top bid overall
         const allBids = item.bidHistory ?? [];
         const topBid = allBids.length > 0
             ? Math.max(...allBids.map((b: any) => b.amount ?? 0))
@@ -38,7 +35,6 @@ export async function GET(req: NextRequest) {
         const isTopBidder = allBids.at(-1)?.userId === userId ||
             allBids.filter((b: any) => b.amount === topBid).at(-1)?.userId === userId;
 
-        // Derive status
         let status: "winning" | "outbid" | "won" | "lost" | "expired";
         if (item.status === "sold") {
             status = isWon ? "won" : "lost";

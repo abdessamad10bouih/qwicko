@@ -33,7 +33,6 @@ export const authOptions: AuthOptions = {
           throw new Error("Invalid email or password");
         }
 
-        // ── Mirror: Accounts.validateLoginAttempt → update updatedAt ──
         await User.findByIdAndUpdate(user._id, { updatedAt: new Date() });
 
         return {
@@ -48,7 +47,7 @@ export const authOptions: AuthOptions = {
 
   callbacks: {
     async jwt({ token, user }) {
-      // Persist extra fields from authorize() into the JWT
+
       if (user) {
         token.id = user.id;
         token.verified = (user as any).verified;
@@ -57,7 +56,7 @@ export const authOptions: AuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      // Expose extra fields on the session object
+
       if (session.user) {
         (session.user as any).id = token.id;
         (session.user as any).verified = token.verified;

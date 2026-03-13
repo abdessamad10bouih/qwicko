@@ -1,6 +1,5 @@
-// app/api/sellings/route.ts
-// Returns the authenticated user's sold items enriched with buyer info,
-// plus an earnings summary.
+
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -17,7 +16,6 @@ export async function GET(req: NextRequest) {
     const userId = (session.user as any).id;
     await connectDB();
 
-    // All items by this user
     const allItems = await Item.find({ userId })
         .select("_id title imageUrls status currentPrice startingPrice bidHistory winnerId category condition expirationDate lastStatusUpdate createdAt")
         .sort({ createdAt: -1 })
@@ -27,7 +25,6 @@ export async function GET(req: NextRequest) {
     const activeItems = allItems.filter(i => i.status === "active");
     const expiredItems = allItems.filter(i => i.status === "expired");
 
-    // Fetch buyer info for all sold items in one query
     const winnerIds = [...new Set(soldItems.map(i => i.winnerId).filter(Boolean))];
     const buyers = await User.find({ _id: { $in: winnerIds } })
         .select("_id username profile.name profile.city email")
@@ -56,7 +53,6 @@ export async function GET(req: NextRequest) {
         };
     });
 
-    // Earnings summary
     const totalEarned = soldItems.reduce((sum, i) => sum + (i.currentPrice ?? 0), 0);
     const totalItems = allItems.length;
     const avgSalePrice = soldItems.length > 0

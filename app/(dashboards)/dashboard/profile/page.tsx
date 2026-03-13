@@ -34,7 +34,7 @@ function Page() {
     setIsLoading(true);
     setError(null);
     try {
-      // Fire both requests in parallel
+
       const [mineRes, wonRes] = await Promise.all([
         fetch("/api/items/mine?limit=50"),
         fetch("/api/won-auctions"),
@@ -59,12 +59,8 @@ function Page() {
 
   useEffect(() => { load(); }, [load]);
 
-  // ── Derived stats ──────────────────────────────────────────
-  // Items currently listed for sale (active only)
   const itemsEnVente = items.filter((i) => i.status === "active").length;
 
-  // Active bids: items where the user has placed at least one bid
-  // We look for items where bidHistory contains the current userId
   const userId = (user as any)?.id ?? "";
   const enchèresActives = items.filter(
     (i) =>
@@ -72,10 +68,8 @@ function Page() {
       (i.bidHistory ?? []).some((b) => b.userId === userId)
   ).length;
 
-  // Won auctions count
   const enchèresRemportées = wonItems.length;
 
-  // Total spent = sum of finalPrice across all won items
   const totalDépensé = wonItems.reduce((sum, w) => sum + (w.finalPrice ?? 0), 0);
 
   const dashboardCardItem = [

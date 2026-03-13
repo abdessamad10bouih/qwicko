@@ -1,4 +1,4 @@
-// app/api/messages/[id]/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -16,7 +16,6 @@ async function getThread(id: string, userId: string) {
     return { thread, error: null, status: 200 };
 }
 
-// GET /api/messages/[id] — full thread, marks messages as read
 export async function GET(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
@@ -31,7 +30,6 @@ export async function GET(
     const { thread, error, status } = await getThread(id, userId);
     if (error) return NextResponse.json({ error }, { status });
 
-    // Mark read for this user
     const isWinner = thread.winnerId === userId;
     await DirectMessage.findByIdAndUpdate(id, {
         $set: isWinner ? { unreadByWinner: 0 } : { unreadBySeller: 0 },
@@ -40,7 +38,6 @@ export async function GET(
     return NextResponse.json({ thread });
 }
 
-// POST /api/messages/[id] — send a message
 export async function POST(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
@@ -84,7 +81,6 @@ export async function POST(
         { new: true }
     ).lean() as any;
 
-    // Fire notification + email (non-blocking)
     try {
         const senderName = isWinner ? thread.winnerName : thread.sellerName;
         const recipientEmail = isWinner ? thread.sellerEmail : thread.winnerEmail;

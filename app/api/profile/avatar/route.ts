@@ -1,4 +1,4 @@
-// app/api/profile/avatar/route.ts — upload + save avatar to Cloudinary
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
 
     const result = await cloudinary.uploader.upload(base64, {
         folder: "qwicko/avatars",
-        public_id: `avatar_${userId}`,  // deterministic — overwrites old avatar
+        public_id: `avatar_${userId}`,
         overwrite: true,
         allowed_formats: ["jpg", "jpeg", "png", "webp"],
         transformation: [{ width: 400, height: 400, crop: "fill", gravity: "face", quality: "auto" }],
@@ -51,9 +51,6 @@ export async function POST(req: NextRequest) {
 
     await connectDB();
 
-    // Use dot-notation $set so it merges into the existing profile subdoc
-    // rather than replacing the whole thing. The {strict: false} on ProfileSchema
-    // ensures the avatar path is accepted even on older documents.
     const updateResult = await User.findByIdAndUpdate(
         userId,
         { $set: { "profile.avatar": result.secure_url } },

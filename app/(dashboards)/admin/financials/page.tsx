@@ -37,7 +37,7 @@ export default function AdminFinancialsPage() {
 
   return (
     <div className="p-6 space-y-8 max-w-[1400px] mx-auto">
-      {/* Header */}
+      {}
       <div className="flex items-center gap-3">
         <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
           <BadgeDollarSign className="h-5 w-5 text-emerald-500" />
@@ -50,16 +50,16 @@ export default function AdminFinancialsPage() {
         </div>
       </div>
 
-      {/* Stat cards */}
+      {}
       <FinancialStatCards data={data} />
 
-      {/* Chart + category breakdown */}
+      {}
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_380px] gap-6">
         <RevenueChart months={data.months} />
         <CategoryBreakdown categories={data.byCategory} />
       </div>
 
-      {/* Top 10 sales */}
+      {}
       <TopSales items={data.topItems} />
     </div>
   );

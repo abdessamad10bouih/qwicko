@@ -121,15 +121,11 @@ export async function POST(req: NextRequest) {
 
     console.log(`[register] User created: ${user.email} (id: ${user._id})`);
 
-    // ── Send verification email ────────────────────────────
-    // Awaited so errors surface in the response instead of being swallowed
     try {
       await sendVerificationEmail(user.email, token);
       console.log(`[register] Verification email sent to: ${user.email}`);
     } catch (emailError: any) {
-      // User is already created — don't fail the whole request,
-      // but return the verification URL so they can click it directly
-      // (useful during development when SMTP is not yet configured)
+
       console.error("[register] Failed to send verification email:", emailError.message);
 
       const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -140,7 +136,7 @@ export async function POST(req: NextRequest) {
           success: true,
           message: "Compte créé. L'envoi de l'email a échoué.",
           emailError: emailError.message,
-          // Only expose the URL in development so you can test without SMTP
+
           ...(process.env.NODE_ENV === "development" && { verificationUrl }),
         },
         { status: 201 }

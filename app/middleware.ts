@@ -6,7 +6,6 @@ export default withAuth(
     const token = req.nextauth.token as any;
     const pathname = req.nextUrl.pathname;
 
-    // Admin routes — must have isAdmin flag in token
     if (pathname.startsWith("/admin") && !token?.isAdmin) {
       return NextResponse.redirect(new URL("/dashboard", req.url));
     }

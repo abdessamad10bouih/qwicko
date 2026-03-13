@@ -4,10 +4,6 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { connectDB } from "@/lib/db";
 import Item from "@/models/Item";
 
-/**
- * GET /api/items/mine
- * Returns all items belonging to the authenticated user.
- */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session?.user) {

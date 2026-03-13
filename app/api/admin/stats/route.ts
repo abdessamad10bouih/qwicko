@@ -1,4 +1,4 @@
-// app/api/admin/stats/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";

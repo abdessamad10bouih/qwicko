@@ -10,7 +10,6 @@ async function authorize(session: any, convo: any) {
   return convo.userId === user.id;
 }
 
-// GET /api/conversations/[id] — fetch full conversation with messages
 export async function GET(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -25,7 +24,6 @@ export async function GET(
   if (!conversation) return NextResponse.json({ error: "Introuvable." }, { status: 404 });
   if (!await authorize(session, conversation)) return NextResponse.json({ error: "Accès refusé." }, { status: 403 });
 
-  // Mark messages as read depending on who's reading
   const user = session.user as any;
   if (user.isAdmin) {
     await Conversation.findByIdAndUpdate(id, { unreadByAdmin: 0 });
@@ -36,7 +34,6 @@ export async function GET(
   return NextResponse.json({ conversation });
 }
 
-// POST /api/conversations/[id] — send a message
 export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -79,7 +76,6 @@ export async function POST(
   return NextResponse.json({ conversation: updated });
 }
 
-// PATCH /api/conversations/[id] — close or reopen (admin only)
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }

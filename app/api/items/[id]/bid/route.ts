@@ -1,4 +1,4 @@
-// app/api/items/[id]/bid/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -35,7 +35,6 @@ export async function POST(
     return NextResponse.json({ error: "Article introuvable." }, { status: 404 });
   }
 
-  // Check expiration
   const now = new Date();
   const expiration = item.expirationDate ? new Date(item.expirationDate.toString()) : null;
   if (!expiration) return NextResponse.json({ error: "Date d'expiration manquante." }, { status: 400 });
@@ -63,7 +62,6 @@ export async function POST(
     }, { status: 400 });
   }
 
-  // Capture previous top bidder BEFORE updating
   const sorted = [...(item.bidHistory ?? [])].sort(
     (a, b) => ((b.amount ?? 0) as number) - ((a.amount ?? 0) as number)
   );
@@ -84,13 +82,12 @@ export async function POST(
     { new: true }
   ).lean();
 
-  // ── Fire notifications (non-blocking — don't fail the bid if these error) ──
   try {
-    // 1. Notify previous top bidder they've been outbid
+
     if (previousTopBidder && previousTopBidder !== userId) {
       await notifyOutbid(previousTopBidder, amount, item);
     }
-    // 2. Notify all previous bidders if < 1h left
+
     await notifyAuctionEnding(item);
   } catch (notifErr) {
     console.error("[bid] Notification error (non-fatal):", notifErr);

@@ -1,5 +1,5 @@
-// app/api/debug-email/route.ts  — TEMPORARY TEST ROUTE
-// Visit: GET /api/debug-email?to=your@email.com
+
+
 import { NextRequest, NextResponse } from "next/server";
 import { sendVerificationEmail } from "@/lib/auth/email";
 

@@ -7,7 +7,6 @@ import { ArrowLeft, Lock, Eye, EyeOff, Loader2, CheckCircle, X, Check } from "lu
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-// ── Password strength indicator ────────────────────────────────
 function StrengthBar({ password }: { password: string }) {
   if (!password) return null;
   const checks = [
@@ -16,7 +15,7 @@ function StrengthBar({ password }: { password: string }) {
     /[0-9]/.test(password),
     /[^A-Za-z0-9]/.test(password),
   ];
-  const score = checks.filter(Boolean).length; // 0-4
+  const score = checks.filter(Boolean).length;
   const colors = ["bg-red-500", "bg-orange-500", "bg-yellow-500", "bg-green-500"];
   const labels = ["Très faible", "Faible", "Moyen", "Fort"];
 
@@ -87,7 +86,6 @@ export default function ResetPasswordPage() {
     }
   }
 
-  // ── Invalid token ──────────────────────────────────────────
   if (state === "invalid") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -107,7 +105,6 @@ export default function ResetPasswordPage() {
     );
   }
 
-  // ── Success ────────────────────────────────────────────────
   if (state === "done") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -131,7 +128,6 @@ export default function ResetPasswordPage() {
     );
   }
 
-  // ── Form ───────────────────────────────────────────────────
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm space-y-8">
@@ -150,7 +146,7 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="space-y-4">
-          {/* New password */}
+          {}
           <div className="space-y-1.5">
             <label
               htmlFor="password"
@@ -183,7 +179,7 @@ export default function ResetPasswordPage() {
             <StrengthBar password={password} />
           </div>
 
-          {/* Confirm password */}
+          {}
           <div className="space-y-1.5">
             <label
               htmlFor="confirm"
@@ -223,7 +219,7 @@ export default function ResetPasswordPage() {
             </div>
           </div>
 
-          {/* Error */}
+          {}
           {error && (
             <p className="text-sm text-destructive bg-destructive/10 border border-destructive/20 px-3 py-2.5 rounded-lg flex items-center gap-2">
               <X className="h-4 w-4 shrink-0" /> {error}

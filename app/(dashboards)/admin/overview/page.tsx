@@ -15,7 +15,6 @@ import {
 import { Map, MapControls, useMap } from "@/components/ui/map";
 import AdminUsersTable from "@/components/pages/admin/Adminuserstable";
 
-// ── Types ──────────────────────────────────────────────────────
 interface GlobalStats {
   totalUsers: number;
   verifiedUsers: number;
@@ -39,7 +38,6 @@ interface GeoData {
   countries: number;
 }
 
-// ── Stat card ──────────────────────────────────────────────────
 function StatCard({
   icon: Icon,
   label,
@@ -67,12 +65,9 @@ function StatCard({
   );
 }
 
-// ── Map marker layer — rendered as overlay divs ────────────────
-// GeoLayer uses useMap() to access the MapLibre instance and add a GeoJSON source + layers.
 function UsersMapLayer({ geoData }: { geoData: GeoData | null }) {
   if (!geoData) return null;
 
-  // Top 5 countries for the legend
   const top5 = [...geoData.features]
     .sort((a, b) => b.properties.count - a.properties.count)
     .slice(0, 5);
@@ -95,8 +90,6 @@ function UsersMapLayer({ geoData }: { geoData: GeoData | null }) {
   );
 }
 
-// ── Inner layer component — must be rendered INSIDE <Map> ──────
-// useMap() gives access to the underlying MapLibre instance.
 function GeoLayer({ geoData }: { geoData: GeoData | null }) {
   const { map } = useMap();
 
@@ -178,14 +171,14 @@ function GeoLayer({ geoData }: { geoData: GeoData | null }) {
     else map.once("load", addLayers);
 
     return () => {
-      // Cleanup on unmount
+
       try {
         if (map.getLayer("user-dots-halo")) map.removeLayer("user-dots-halo");
         if (map.getLayer("user-dots")) map.removeLayer("user-dots");
         if (map.getLayer("user-labels")) map.removeLayer("user-labels");
         if (map.getSource("users-geo")) map.removeSource("users-geo");
       } catch {
-        /* map may already be destroyed */
+
       }
     };
   }, [map, geoData]);
@@ -193,7 +186,6 @@ function GeoLayer({ geoData }: { geoData: GeoData | null }) {
   return null;
 }
 
-// ── Map wrapper ────────────────────────────────────────────────
 function UsersWorldMap({ geoData }: { geoData: GeoData | null }) {
   return (
     <div className="relative w-full h-full rounded-xl overflow-hidden">
@@ -206,7 +198,6 @@ function UsersWorldMap({ geoData }: { geoData: GeoData | null }) {
   );
 }
 
-// ── Page ───────────────────────────────────────────────────────
 export default function AdminOverviewPage() {
   const { data: session } = useSession();
   const adminId = (session?.user as any)?.id ?? "";
@@ -231,7 +222,7 @@ export default function AdminOverviewPage() {
       <meta name="admin-id" content={adminId} />
 
       <div className="p-6 space-y-8 max-w-[1400px] mx-auto">
-        {/* Header */}
+        {}
         <div>
           <h1 className="text-3xl font-black text-foreground tracking-tight">Vue d&apos;ensemble</h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -239,9 +230,9 @@ export default function AdminOverviewPage() {
           </p>
         </div>
 
-        {/* Stats + Map — side by side on large screens */}
+        {}
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-6">
-          {/* Left: stat cards */}
+          {}
           <div className="space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
               Statistiques globales

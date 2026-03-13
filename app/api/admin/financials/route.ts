@@ -1,4 +1,4 @@
-// app/api/admin/financials/route.ts
+
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminGuard";
 import { connectDB } from "@/lib/db";
@@ -14,7 +14,6 @@ export async function GET(req: NextRequest) {
     const d30 = new Date(now.getTime() - 30 * 86400_000);
     const d7 = new Date(now.getTime() - 7 * 86400_000);
 
-    // Run all aggregations in parallel
     const [
         totalVolume,
         last30Volume,
@@ -23,25 +22,22 @@ export async function GET(req: NextRequest) {
         byMonth,
         topItems,
     ] = await Promise.all([
-        // All-time sold volume
+
         Item.aggregate([
             { $match: { status: "sold" } },
             { $group: { _id: null, volume: { $sum: "$currentPrice" }, count: { $sum: 1 } } },
         ]),
 
-        // Last 30 days
         Item.aggregate([
             { $match: { status: "sold", lastStatusUpdate: { $gte: d30 } } },
             { $group: { _id: null, volume: { $sum: "$currentPrice" }, count: { $sum: 1 } } },
         ]),
 
-        // Last 7 days
         Item.aggregate([
             { $match: { status: "sold", lastStatusUpdate: { $gte: d7 } } },
             { $group: { _id: null, volume: { $sum: "$currentPrice" }, count: { $sum: 1 } } },
         ]),
 
-        // Volume by category
         Item.aggregate([
             { $match: { status: "sold", category: { $ne: null } } },
             { $group: { _id: "$category", volume: { $sum: "$currentPrice" }, count: { $sum: 1 } } },
@@ -49,7 +45,6 @@ export async function GET(req: NextRequest) {
             { $limit: 8 },
         ]),
 
-        // Monthly breakdown (last 12 months)
         Item.aggregate([
             { $match: { status: "sold", lastStatusUpdate: { $gte: new Date(now.getFullYear() - 1, now.getMonth(), 1) } } },
             {
@@ -62,7 +57,6 @@ export async function GET(req: NextRequest) {
             { $sort: { "_id.year": 1, "_id.month": 1 } },
         ]),
 
-        // Top 10 highest value sales ever
         Item.find({ status: "sold" })
             .select("_id title imageUrls currentPrice category lastStatusUpdate bidHistory")
             .sort({ currentPrice: -1 })
@@ -70,7 +64,6 @@ export async function GET(req: NextRequest) {
             .lean(),
     ]);
 
-    // Format monthly data filling gaps
     const monthlyMap: Record<string, { volume: number; count: number }> = {};
     byMonth.forEach((m: any) => {
         monthlyMap[`${m._id.year}-${String(m._id.month).padStart(2, "0")}`] = {
