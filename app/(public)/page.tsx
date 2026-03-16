@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <LiveEvents />
       <HeroSection />
-      <TrustBar />
+      {/* <TrustBar /> */}
       <LiveBides />
       <EndingSoon />
       <BrowseByCategorie />

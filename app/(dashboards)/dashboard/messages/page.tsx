@@ -222,7 +222,7 @@ function ChatThread({
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full p-3">
       {}
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-background shrink-0">
         {onBack && (
