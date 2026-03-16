@@ -5,7 +5,6 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { connectDB } from "@/lib/db";
 import DirectMessage from "@/models/DirectMessage";
 import { sendNewMessageEmail } from "@/lib/auth/email";
-import User from "@/models/User";
 import { notifyNewDirectMessage } from "@/lib/Notifications";
 
 async function getThread(id: string, userId: string) {

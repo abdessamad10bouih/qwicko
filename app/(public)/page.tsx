@@ -6,7 +6,6 @@ import HeroSection from "@/components/pages/Home/HeroSection";
 import HowItWorks from "@/components/pages/Home/HowItWorks";
 import LiveBides from "@/components/pages/Home/LiveBides";
 import LiveEvents from "@/components/pages/Home/LiveEvents";
-import TrustBar from "@/components/pages/Home/TrustBar";
 
 export default function Home() {
   return (

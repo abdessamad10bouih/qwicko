@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Plus, Search, X, Clock } from "lucide-react";
+import { MessageCircle, Plus, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";

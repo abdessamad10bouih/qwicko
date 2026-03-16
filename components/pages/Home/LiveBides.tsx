@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import LiveBidesCard from "@/components/cards/LiveBidesCard";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ProductInterface } from "@/types";

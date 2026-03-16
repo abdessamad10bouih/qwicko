@@ -15,9 +15,7 @@ import {
   RefreshCw,
   UserX,
   Crown,
-  Users,
   Loader2,
-  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -229,10 +227,12 @@ export default function AdminUsersTable({ maxRows, showControls = true, compact 
     fetchUsers(1);
   }, [fetchUsers]);
 
-  const searchTimer = useRef<ReturnType<typeof setTimeout>>();
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handleSearch = (v: string) => {
     setSearch(v);
-    clearTimeout(searchTimer.current);
+    if (searchTimer.current !== null) {
+      clearTimeout(searchTimer.current);
+    }
     searchTimer.current = setTimeout(() => fetchUsers(1), 400);
   };
 

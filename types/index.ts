@@ -65,54 +65,56 @@ export interface User {
   id?: string | null;
   username?: string | null;
   verified?: boolean | null;
+  isAdmin?: boolean | null;
   email?: string | null;
   adminIsValidated?: boolean | null;
+  image?: string | null;
   profile?: {
     address?: string | null;
     avatar?: string | null;
     postalCode?: string | null;
     city?: string | null;
-    country?: { label?: string | null; value?: string | null };
+    country?: { label?: string | null; value?: string | null } | null; // ← null added
     phone?: string | null;
     name?: string | null;
-  };
+  } | null;
 }
 
 export interface FinancialSummary {
-  totalVolume:  number;
-  totalSales:   number;
+  totalVolume: number;
+  totalSales: number;
   last30Volume: number;
-  last30Sales:  number;
-  last7Volume:  number;
-  last7Sales:   number;
+  last30Sales: number;
+  last7Volume: number;
+  last7Sales: number;
 }
 
 export interface CategoryStat {
   category: string;
-  volume:   number;
-  count:    number;
+  volume: number;
+  count: number;
 }
 
 export interface MonthStat {
-  key:    string;
-  label:  string;
+  key: string;
+  label: string;
   volume: number;
-  count:  number;
+  count: number;
 }
 
 export interface TopItem {
-  _id:      string;
-  title:    string;
+  _id: string;
+  title: string;
   imageUrl: string | null;
-  price:    number;
+  price: number;
   category: string | null;
-  soldAt:   string;
+  soldAt: string;
   bidCount: number;
 }
 
 export interface FinancialData {
-  summary:    FinancialSummary;
+  summary: FinancialSummary;
   byCategory: CategoryStat[];
-  months:     MonthStat[];
-  topItems:   TopItem[];
+  months: MonthStat[];
+  topItems: TopItem[];
 }

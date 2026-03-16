@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   Search, RefreshCw, ChevronLeft, ChevronRight,
   MoreHorizontal, Trash2, XCircle, CheckCircle,
-  ExternalLink, Loader2, Gavel, Filter,
+  ExternalLink, Loader2, Gavel,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -60,11 +60,12 @@ interface Props {
 }
 
 const ProductInformations = ({ item, owner }: Props) => {
-
   const { bidHistory, status, newBidFlash } = useLiveBids(item._id, {
     currentPrice: item.currentPrice ?? item.startingPrice,
     bidHistory: item.bidHistory ?? [],
     status: item.status,
+    expirationDate: item.expirationDate,
+    displayStartTime: item.displayStartTime,
   });
 
   const recentBids = bidHistory.slice(0, 4);

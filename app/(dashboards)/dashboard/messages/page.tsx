@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
@@ -79,7 +79,6 @@ function ThreadRow({
         isActive ? "bg-primary/8 border-r-2 border-r-primary" : "hover:bg-muted/40"
       )}
     >
-      {}
       <div className="h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-muted border border-border mt-0.5">
         {thread.itemImage ? (
           <Image
@@ -95,7 +94,6 @@ function ThreadRow({
           </div>
         )}
       </div>
-
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-1">
           <p
@@ -180,9 +178,7 @@ function ChatThread({
   useEffect(() => {
     pollRef.current = setInterval(poll, 5000);
     return () => {
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-      }
+      if (pollRef.current) clearInterval(pollRef.current);
     };
   }, [poll]);
 
@@ -195,7 +191,6 @@ function ChatThread({
     const text = content.trim();
     setContent("");
     setSending(true);
-
     const temp: Msg = {
       _id: `temp-${Date.now()}`,
       senderId: myId,
@@ -204,7 +199,6 @@ function ChatThread({
       createdAt: new Date().toISOString(),
     };
     onUpdate({ ...thread, messages: [...thread.messages, temp] });
-
     try {
       const res = await fetch(`/api/messages/${thread._id}`, {
         method: "POST",
@@ -223,7 +217,6 @@ function ChatThread({
 
   return (
     <div className="flex flex-col h-full p-3">
-      {}
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-background shrink-0">
         {onBack && (
           <button
@@ -233,7 +226,6 @@ function ChatThread({
             <ArrowLeft className="h-5 w-5" />
           </button>
         )}
-        {}
         <div className="h-10 w-10 shrink-0 rounded-xl overflow-hidden bg-muted border border-border">
           {thread.itemImage ? (
             <Image
@@ -265,9 +257,7 @@ function ChatThread({
         </span>
       </div>
 
-      {}
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2 bg-muted/5">
-        {}
         <div className="flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-xl p-3 mb-4">
           <Package className="h-4 w-4 text-primary shrink-0" />
           <p className="text-xs text-muted-foreground">
@@ -280,14 +270,12 @@ function ChatThread({
             .
           </p>
         </div>
-
         {thread.messages.length === 0 && (
           <div className="flex flex-col items-center justify-center py-10 gap-2 text-muted-foreground">
             <MessageCircle className="h-8 w-8 opacity-20" />
             <p className="text-sm">Démarrez la conversation</p>
           </div>
         )}
-
         {thread.messages.map((msg) => {
           const isOwn = msg.senderId === myId;
           const isTemp = msg._id.startsWith("temp-");
@@ -296,7 +284,6 @@ function ChatThread({
               key={msg._id}
               className={cn("flex items-end gap-2", isOwn ? "justify-end" : "justify-start")}
             >
-              {}
               {!isOwn && (
                 <div className="h-7 w-7 rounded-full bg-muted border border-border flex items-center justify-center shrink-0 mb-1 text-[11px] font-bold text-muted-foreground">
                   {otherName[0]?.toUpperCase()}
@@ -305,7 +292,7 @@ function ChatThread({
               <div className="max-w-[72%] space-y-1">
                 <div
                   className={cn(
-                    "px-4 py-2.5 rounded-2xl text-sm leading-relaxed wrap-break-word",
+                    "px-4 py-2.5 rounded-2xl text-sm leading-relaxed break-words",
                     isOwn
                       ? cn(
                           "bg-primary text-primary-foreground rounded-br-sm",
@@ -338,7 +325,6 @@ function ChatThread({
         <div ref={bottomRef} />
       </div>
 
-      {}
       <div className="border-t bg-background px-4 py-3 shrink-0">
         <div className="flex items-center gap-2.5">
           <Input
@@ -369,7 +355,8 @@ function ChatThread({
   );
 }
 
-export default function MessagesPage() {
+// ── Inner component — uses useSearchParams so must be inside Suspense ──
+function MessagesContent() {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -388,33 +375,33 @@ export default function MessagesPage() {
     setIsLoading(false);
   }, []);
 
-  const openThread = useCallback(async (thread: Thread) => {
-    const res = await fetch(`/api/messages/${thread._id}`);
-    if (res.ok) {
-      const d = await res.json();
-      setActive(d.thread);
-      setThreads((prev) =>
-        prev.map((t) =>
-          t._id === d.thread._id
-            ? {
-                ...t,
-                unreadByWinner: myId === t.winnerId ? 0 : t.unreadByWinner,
-                unreadBySeller: myId === t.sellerId ? 0 : t.unreadBySeller,
-              }
-            : t
-        )
-      );
-    } else {
-      setActive(thread);
-    }
-    setPanel("thread");
-  }, [myId]);
+  const openThread = useCallback(
+    async (thread: Thread) => {
+      const res = await fetch(`/api/messages/${thread._id}`);
+      if (res.ok) {
+        const d = await res.json();
+        setActive(d.thread);
+        setThreads((prev) =>
+          prev.map((t) =>
+            t._id === d.thread._id
+              ? {
+                  ...t,
+                  unreadByWinner: myId === t.winnerId ? 0 : t.unreadByWinner,
+                  unreadBySeller: myId === t.sellerId ? 0 : t.unreadBySeller,
+                }
+              : t
+          )
+        );
+      } else {
+        setActive(thread);
+      }
+      setPanel("thread");
+    },
+    [myId]
+  );
 
   useEffect(() => {
-
-    setTimeout(() => {
-      loadThreads();
-    }, 0);
+    setTimeout(() => loadThreads(), 0);
     const t = setInterval(loadThreads, 15000);
     return () => clearInterval(t);
   }, [loadThreads]);
@@ -423,9 +410,7 @@ export default function MessagesPage() {
     const threadId = searchParams.get("thread");
     if (threadId && threads.length > 0 && !active) {
       const found = threads.find((t) => t._id === threadId);
-      if (found) {
-        setTimeout(() => openThread(found), 0);
-      }
+      if (found) setTimeout(() => openThread(found), 0);
     }
   }, [threads, searchParams, active, openThread]);
 
@@ -447,7 +432,7 @@ export default function MessagesPage() {
 
   return (
     <div className="flex h-[calc(100vh-4rem)] bg-background rounded-2xl border border-border overflow-hidden shadow-sm">
-      {}
+      {/* Thread list */}
       <div
         className={cn(
           "flex-col border-r border-border bg-background",
@@ -455,24 +440,17 @@ export default function MessagesPage() {
           panel === "list" ? "flex w-full" : "hidden"
         )}
       >
-        {}
         <div className="px-4 py-4 border-b border-border shrink-0">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-bold text-foreground">Messages</h1>
-              <p className="text-xs text-muted-foreground">
-                {threads.length} conversation{threads.length !== 1 ? "s" : ""}
-                {totalUnread > 0 && (
-                  <span className="ml-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[9px] font-bold">
-                    {totalUnread}
-                  </span>
-                )}
-              </p>
-            </div>
-          </div>
+          <h1 className="text-lg font-bold text-foreground">Messages</h1>
+          <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+            {threads.length} conversation{threads.length !== 1 ? "s" : ""}
+            {totalUnread > 0 && (
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[9px] font-bold">
+                {totalUnread}
+              </span>
+            )}
+          </p>
         </div>
-
-        {}
         <div className="flex-1 overflow-y-auto">
           {isLoading ? (
             <div className="space-y-2 p-3">
@@ -485,13 +463,11 @@ export default function MessagesPage() {
               <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
                 <MessageCircle className="h-7 w-7 text-muted-foreground/30" />
               </div>
-              <div>
-                <p className="font-semibold text-sm">Aucune conversation</p>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Les conversations s&apos;ouvrent automatiquement quand vous remportez ou vendez une
-                  enchère.
-                </p>
-              </div>
+              <p className="font-semibold text-sm">Aucune conversation</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Les conversations s&apos;ouvrent automatiquement quand vous remportez ou vendez une
+                enchère.
+              </p>
             </div>
           ) : (
             threads.map((t) => (
@@ -507,7 +483,7 @@ export default function MessagesPage() {
         </div>
       </div>
 
-      {}
+      {/* Active chat */}
       <div
         className={cn(
           "flex-1 flex-col min-w-0",
@@ -530,13 +506,22 @@ export default function MessagesPage() {
             <div className="text-center max-w-xs">
               <p className="font-bold text-foreground">Sélectionnez une conversation</p>
               <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                Les chats s&apos;ouvrent automatiquement entre le vendeur et l&apos;acheteur après la clôture
-                d&apos;une enchère.
+                Les chats s&apos;ouvrent automatiquement entre le vendeur et l&apos;acheteur après
+                la clôture d&apos;une enchère.
               </p>
             </div>
           </div>
         )}
       </div>
     </div>
+  );
+}
+
+// ── Page export ──
+export default function MessagesPage() {
+  return (
+    <Suspense fallback={null}>
+      <MessagesContent />
+    </Suspense>
   );
 }

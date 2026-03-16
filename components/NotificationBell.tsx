@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
-  Check,
   CheckCheck,
-  Trash2,
   Trophy,
   TrendingUp,
   Timer,

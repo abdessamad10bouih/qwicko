@@ -18,7 +18,6 @@ import {
 import { ProductInterface } from "@/types";
 import { useCountdown } from "@/hooks/useCountdown";
 import { AddauctionModal } from "@/components/modals/AddAuctionModal";
-import Link from "next/link";
 
 interface ProductCardProps {
   item: ProductInterface;

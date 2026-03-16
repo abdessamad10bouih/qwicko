@@ -12,9 +12,7 @@ import {
   Loader2,
   Clock,
   CheckCircle,
-  AlertCircle,
   Circle,
-  ChevronDown,
   MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";

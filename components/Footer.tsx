@@ -1,4 +1,3 @@
-import { Gavel } from "lucide-react";
 import React from "react";
 import { Separator } from "./ui/separator";
 
